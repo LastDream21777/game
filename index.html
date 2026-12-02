@@ -805,7 +805,7 @@ label:has(> input[type="file"]:focus-visible) {
         helpBackupDownloadTitle: "Как скачать копию",
         helpBackupDownloadBody: "Внизу бокового меню в блоке «Резервная копия» нажмите «Скачать». Сохраните файл .json с классами, учениками, текстами, результатами и настройками.",
         helpBackupRestoreTitle: "Как восстановить данные",
-        helpBackupRestoreBody: "Откройте сайт в нужном браузере и нажмите «Загрузить» в блоке «Резервная копия». Выберите сохранённый файл .json. Восстановление заменяет текущие данные этого браузера, поэтому при необходимости сначала скачайте их копию.",
+        helpBackupRestoreBody: "Откройте сайт в нужном браузере и нажмите «Загрузить» в блоке «Резервная копия». Выберите сохранённый файл .json и нажмите «Заменить данные». Восстановление заменяет текущие данные этого браузера, поэтому при необходимости сначала скачайте их копию.",
         helpBackupLocalTitle: "Почему в другом браузере пусто",
         helpBackupLocalBody: "Записи хранятся локально и привязаны к адресу сайта и профилю браузера. Чтобы перенести их в другой браузер, профиль или на другое устройство, скачайте копию там, где есть данные, и загрузите её в новом месте.",
         storageConflict: 'Данные изменились в другой вкладке. Обновите страницу перед сохранением.',
@@ -1236,7 +1236,10 @@ label:has(> input[type="file"]:focus-visible) {
         printMonTitle: 'Мониторинг техники чтения',
         backupSaved: 'Резервная копия сохранена',
         backupLoaded: 'Резервная копия успешно загружена',
-        backupError: 'Неверный формат файла резервной копии'
+        backupError: 'Неверный формат файла резервной копии',
+        backupRestoreTitle: "Восстановление резервной копии",
+        backupRestoreWarning: "Восстановление заменит текущие данные в этом браузере. Если хочешь их сохранить, сначала скачай резервную копию",
+        backupReplace: "Заменить данные"
       },
 
       kk: {
@@ -1257,7 +1260,7 @@ label:has(> input[type="file"]:focus-visible) {
         helpBackupDownloadTitle: "Көшірмені жүктеп алу",
         helpBackupDownloadBody: "Бүйірдегі мәзірдің төменгі жағындағы «Сақтық көшірме» блогынан «Жүктеп алу» түймесін басыңыз. Сыныптар, оқушылар, мәтіндер, нәтижелер мен баптаулар бар .json файлын сақтаңыз.",
         helpBackupRestoreTitle: "Деректерді қалпына келтіру",
-        helpBackupRestoreBody: "Сайтты қажетті браузерде ашып, «Сақтық көшірме» блогындағы «Жүктеу» түймесін басыңыз. Сақталған .json файлын таңдаңыз. Қалпына келтіру осы браузердегі деректерді алмастырады, сондықтан қажет болса, алдымен сол деректердің көшірмесін жүктеп алыңыз.",
+        helpBackupRestoreBody: "Сайтты қажетті браузерде ашып, «Сақтық көшірме» блогындағы «Жүктеу» түймесін басыңыз. Сақталған .json файлын таңдап, «Деректерді алмастыру» түймесін басыңыз. Қалпына келтіру осы браузердегі деректерді алмастырады, сондықтан қажет болса, алдымен сол деректердің көшірмесін жүктеп алыңыз.",
         helpBackupLocalTitle: "Неліктен басқа браузерде дерек жоқ",
         helpBackupLocalBody: "Жазбалар жергілікті түрде сақталып, сайттың мекенжайына және браузер профиліне байланысты болады. Оларды басқа браузерге, профильге немесе құрылғыға көшіру үшін деректер бар жерден сақтық көшірмені жүктеп алып, жаңа жерде қалпына келтіріңіз.",
         storageConflict: 'Деректер басқа қойындыда өзгертілді. Сақтау алдында бетті жаңартыңыз.',
@@ -1688,7 +1691,10 @@ label:has(> input[type="file"]:focus-visible) {
         printMonTitle: 'Оқу техникасының мониторингі',
         backupSaved: 'Сақтық көшірме сақталды',
         backupLoaded: 'Сақтық көшірме сәтті жүктелді',
-        backupError: 'Сақтық көшірме файлының пішімі қате'
+        backupError: 'Сақтық көшірме файлының пішімі қате',
+        backupRestoreTitle: "Сақтық көшірмені қалпына келтіру",
+        backupRestoreWarning: "Қалпына келтіру осы браузердегі қазіргі деректерді алмастырады. Оларды сақтағыңыз келсе, алдымен сақтық көшірмені жүктеп алыңыз.",
+        backupReplace: "Деректерді алмастыру"
       },
 
       en: {
@@ -1709,7 +1715,7 @@ label:has(> input[type="file"]:focus-visible) {
         helpBackupDownloadTitle: "Download a backup",
         helpBackupDownloadBody: "Under Backup at the bottom of the sidebar, select Download. Keep the .json file with your classes, students, texts, results, and settings.",
         helpBackupRestoreTitle: "Restore your data",
-        helpBackupRestoreBody: "Open the site in the browser you want to use, select Restore under Backup, and choose your saved .json file. Restoring replaces the data currently in that browser, so download a backup there first if you need to keep it.",
+        helpBackupRestoreBody: "Open the site in the browser you want to use, select Restore under Backup, choose your saved .json file, and select Replace data. Restoring replaces the data currently in that browser, so download a backup there first if you need to keep it.",
         helpBackupLocalTitle: "Why another browser looks empty",
         helpBackupLocalBody: "Records are stored locally for this website address and browser profile. To move them to another browser, profile, or device, download a backup where the records are available and restore it in the new location.",
         storageConflict: 'Data changed in another tab. Reload this page before saving.',
@@ -2140,7 +2146,10 @@ label:has(> input[type="file"]:focus-visible) {
         printMonTitle: 'Reading Fluency Monitoring',
         backupSaved: 'Backup saved',
         backupLoaded: 'Backup loaded successfully',
-        backupError: 'Invalid backup file format'
+        backupError: 'Invalid backup file format',
+        backupRestoreTitle: "Restore backup",
+        backupRestoreWarning: "Restoring will replace the current data in this browser. If you want to keep it, download a backup first.",
+        backupReplace: "Replace data"
       }
     };
 
@@ -2515,12 +2524,14 @@ label:has(> input[type="file"]:focus-visible) {
       }
     }
 
-    function showConfirm(title, message, onConfirm) {
+    function showConfirm(title, message, onConfirm, confirmKey = 'confirm') {
       const modal = document.getElementById('confirm-modal');
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-message').textContent = message;
       const okBtn = document.getElementById('confirm-ok-btn');
       const cancelBtn = document.getElementById('confirm-cancel-btn');
+      okBtn.dataset.i18n = confirmKey;
+      okBtn.textContent = t(confirmKey);
       const cleanup = () => {
         deactivateOverlay(modal);
         okBtn.onclick = null;
@@ -5342,10 +5353,17 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       if (!file) return;
       input.value = '';
       const request = ++backupReadRequest;
+      let imported;
       try {
-        const imported = normalizeState(JSON.parse((await file.text()).replace(/^\uFEFF/, '')));
-        if (request !== backupReadRequest) return;
-        if (!saveState(imported, { replaceUnreadable: true })) return;
+        imported = normalizeState(JSON.parse((await file.text()).replace(/^\uFEFF/, '')));
+      } catch {
+        if (request === backupReadRequest) showToast(t('backupError'), 'error');
+        return;
+      }
+      if (request !== backupReadRequest) return;
+
+      showConfirm(t('backupRestoreTitle'), t('backupRestoreWarning'), () => {
+        if (request !== backupReadRequest || !saveState(imported, { replaceUnreadable: true })) return;
         clearDesignDraft();
         closeResultModal();
         closeReadingScreen();
@@ -5354,9 +5372,7 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
         applyTranslations();
         navigate('dashboard');
         showToast(t('backupLoaded'));
-      } catch (error) {
-        if (request === backupReadRequest) showToast(t('backupError'), 'error');
-      }
+      }, 'backupReplace');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
