@@ -662,7 +662,7 @@ label:has(> input[type="file"]:focus-visible) {
       <!-- Микрофон (ИИ) и необязательный учёт ошибок -->
       <div class="flex flex-wrap items-center gap-3">
         <!-- Голосовое распознавание -->
-        <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-stone-200">
+        <div class="flex flex-wrap items-center gap-2 bg-white px-3 py-1 rounded-xl border border-stone-200">
           <label class="flex items-center gap-1.5 cursor-pointer font-bold text-stone-700">
             <input type="checkbox" id="rs-mic-toggle" onchange="toggleSpeechRecognitionOption()" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
             <span data-i18n="rsMic">🎙️ Микрофон</span>
@@ -877,7 +877,16 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatLastWord: 'Последнее слово',
         rsShowResult: '✨ Показать итог',
         rsListening: '🔴 Слушаю...',
-        rsMicUnavailable: '⚠️ Микрофон недоступен (отметьте вручную)',
+        rsMicUnavailable: 'Распознавание прервалось. Включите микрофон ещё раз.',
+        rsMicPermission: 'Разрешите доступ к микрофону в настройках браузера.',
+        rsMicService: 'Браузер заблокировал сервис распознавания. Отметьте слово вручную.',
+        rsMicDevice: 'Микрофон не найден. Проверьте устройство ввода.',
+        rsMicNetwork: 'Сервис распознавания недоступен. Проверьте интернет или откройте страницу в Chrome.',
+        rsMicLanguage: 'Распознавание на выбранном языке недоступно в этом браузере.',
+        rsMicSecure: 'Для микрофона откройте страницу по HTTPS.',
+        rsMicNoSpeech: 'Браузер не услышал речь. Проверьте микрофон и включите его ещё раз.',
+        rsMicStarting: 'Подключаю микрофон…',
+        rsMicRetrying: 'Восстанавливаю распознавание…',
         rsMicUnsupported: 'Ваш браузер не поддерживает распознавание речи. Вы можете отметить последнее слово вручную.',
         rsTimeUp: 'Время вышло! Укажите последнее прочитанное слово.',
         rsSelectWordWarn: 'Нажмите на последнее прочитанное учеником слово в тексте',
@@ -1312,7 +1321,16 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatLastWord: 'Соңғы сөз',
         rsShowResult: '✨ Нәтижені көрсету',
         rsListening: '🔴 Тыңдап тұрмын...',
-        rsMicUnavailable: '⚠️ Микрофон қолжетімсіз (қолмен белгілеңіз)',
+        rsMicUnavailable: 'Сөйлеуді тану үзілді. Микрофонды қайта қосыңыз.',
+        rsMicPermission: 'Браузер баптауларында микрофонға рұқсат беріңіз.',
+        rsMicService: 'Браузер сөйлеуді тану қызметін бұғаттады. Сөзді қолмен белгілеңіз.',
+        rsMicDevice: 'Микрофон табылмады. Дыбыс енгізу құрылғысын тексеріңіз.',
+        rsMicNetwork: 'Сөйлеуді тану қызметі қолжетімсіз. Интернетті тексеріңіз немесе бетті Chrome браузерінде ашыңыз.',
+        rsMicLanguage: 'Бұл браузерде таңдалған тілде сөйлеуді тану қолжетімсіз.',
+        rsMicSecure: 'Микрофонды пайдалану үшін бетті HTTPS арқылы ашыңыз.',
+        rsMicNoSpeech: 'Браузер сөйлеуді естімеді. Микрофонды тексеріп, қайта қосыңыз.',
+        rsMicStarting: 'Микрофон қосылып жатыр…',
+        rsMicRetrying: 'Сөйлеуді тану қалпына келтіріліп жатыр…',
         rsMicUnsupported: 'Браузеріңіз сөйлеуді тануды қолдамайды. Соңғы сөзді қолмен белгілей аласыз.',
         rsTimeUp: 'Уақыт аяқталды! Оқылған соңғы сөзді белгілеңіз.',
         rsSelectWordWarn: 'Мәтіннен оқушы оқыған соңғы сөзді басыңыз',
@@ -1747,7 +1765,16 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatLastWord: 'Last word',
         rsShowResult: '✨ Show Result',
         rsListening: '🔴 Listening...',
-        rsMicUnavailable: '⚠️ Microphone unavailable (mark manually)',
+        rsMicUnavailable: 'Speech recognition stopped. Turn the microphone back on to try again.',
+        rsMicPermission: 'Allow microphone access in your browser settings.',
+        rsMicService: 'The browser blocked speech recognition. Mark the word manually.',
+        rsMicDevice: 'No microphone was found. Check your audio input.',
+        rsMicNetwork: 'The speech service is unavailable. Check your connection or open the page in Chrome.',
+        rsMicLanguage: 'Speech recognition for this language is unavailable in your browser.',
+        rsMicSecure: 'Open the page over HTTPS to use the microphone.',
+        rsMicNoSpeech: 'No speech was detected. Check the microphone and turn it back on.',
+        rsMicStarting: 'Connecting the microphone…',
+        rsMicRetrying: 'Reconnecting speech recognition…',
         rsMicUnsupported: 'Your browser does not support speech recognition. You can mark the last word manually.',
         rsTimeUp: 'Time is up! Tap the last word read by the student.',
         rsSelectWordWarn: 'Tap the last word read by the student in the text',
@@ -4691,6 +4718,8 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
     let rsSession = null;
     let rsTimerTimeout = null;
     let speechRec = null;
+    let speechRetryTimer = null;
+    let speechRestarts = 0;
     let rsFontSize = 26;
 
     function getReadingTokens(text) {
@@ -4976,49 +5005,88 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       document.getElementById('rs-errors-count').textContent = rsSession.errorsCount;
     }
 
+    const speechErrorMessages = new Map([
+      ['not-allowed', 'rsMicPermission'],
+      ['service-not-allowed', 'rsMicService'],
+      ['audio-capture', 'rsMicDevice'],
+      ['network', 'rsMicNetwork'],
+      ['language-not-supported', 'rsMicLanguage']
+    ]);
+
+    function showSpeechStatus(key) {
+      const status = document.getElementById('rs-mic-status');
+      status.classList.toggle('hidden', !key);
+      status.textContent = key ? t(key) : '';
+    }
+
+    function reportSpeechFailure(key) {
+      stopSpeechRecognition();
+      document.getElementById('rs-mic-toggle').checked = false;
+      showSpeechStatus(key);
+    }
+
+    function speechCanRun() {
+      return rsSession?.phase === 'running' && document.getElementById('rs-mic-toggle').checked;
+    }
+
+    function scheduleSpeechRestart(delay) {
+      const session = rsSession;
+      showSpeechStatus('rsMicRetrying');
+      speechRetryTimer = setTimeout(() => {
+        speechRetryTimer = null;
+        if (rsSession === session) startSpeechRecognition();
+      }, delay);
+    }
+
+    function recoverSpeechRecognition(key) {
+      if (!speechCanRun()) return;
+      if (speechRestarts >= 2) {
+        reportSpeechFailure(key);
+        return;
+      }
+      speechRestarts++;
+      scheduleSpeechRestart(400 * speechRestarts);
+    }
+
     function toggleSpeechRecognitionOption() {
-      const checkbox = document.getElementById('rs-mic-toggle');
-      if (!checkbox.checked) {
+      if (!document.getElementById('rs-mic-toggle').checked) {
         stopSpeechRecognition();
-        return;
+      } else if (window.isSecureContext === false) {
+        reportSpeechFailure('rsMicSecure');
+      } else if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+        reportSpeechFailure('rsMicUnsupported');
+      } else {
+        startSpeechRecognition();
       }
-      if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
-        checkbox.checked = false;
-        showToast(t('rsMicUnsupported'), 'warning');
-        return;
-      }
-      startSpeechRecognition();
     }
 
     document.getElementById('rs-mic-lang').addEventListener('change', () => {
-      if (!speechRec) return;
+      if (!speechCanRun()) return;
       stopSpeechRecognition();
-      startSpeechRecognition();
+      scheduleSpeechRestart(400);
     });
 
     function startSpeechRecognition() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition || rsSession?.phase !== 'running' || speechRec) return;
-      const status = document.getElementById('rs-mic-status');
-      let recognition;
-
-      function reportMicrophoneUnavailable() {
-        document.getElementById('rs-mic-toggle').checked = false;
-        status.textContent = t('rsMicUnavailable');
-        status.classList.remove('hidden');
+      if (!speechCanRun() || speechRec || speechRetryTimer !== null) return;
+      if (rsSession.timerMode && getReadingElapsedMs() >= rsSession.timerMode * 1000) {
+        syncReadingTimer();
+        return;
       }
 
-      status.classList.add('hidden');
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        reportSpeechFailure('rsMicUnsupported');
+        return;
+      }
+      showSpeechStatus('rsMicStarting');
       try {
-        recognition = new SpeechRecognition();
+        const recognition = new SpeechRecognition();
         speechRec = recognition;
         recognition.lang = document.getElementById('rs-mic-lang').value;
         recognition.continuous = true;
         recognition.interimResults = false;
         recognition.onstart = () => {
-          if (speechRec !== recognition) return;
-          status.textContent = t('rsListening');
-          status.classList.remove('hidden');
+          if (speechRec === recognition) showSpeechStatus('rsListening');
         };
 
         let processedResults = 0;
@@ -5036,6 +5104,7 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
             if (!result.isFinal) break;
             processedResults = i + 1;
             const spokenWords = getReadingTokens(result[0].transcript).filter(isReadingWord).map(normalizeSpeechWord);
+            if (spokenWords.length) speechRestarts = 0;
             for (const spoken of spokenWords) {
               const end = Math.min(words.length, lastIndex + (spoken.length === 1 ? 1 : 6));
               for (let j = lastIndex; j < end; j++) {
@@ -5049,25 +5118,39 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
           if (lastIndex > rsSession.lastWordIndex) selectLastReadWord(lastIndex);
         };
 
-        recognition.onerror = recognition.onend = () => {
+        let restartMessage = 'rsMicUnavailable';
+        recognition.onerror = event => {
           if (speechRec !== recognition) return;
-          stopSpeechRecognition();
-          reportMicrophoneUnavailable();
+          if (event.error === 'no-speech') {
+            // The browser emits an end event when the recognition service disconnects.
+            restartMessage = 'rsMicNoSpeech';
+          } else if (event.error !== 'aborted') {
+            reportSpeechFailure(speechErrorMessages.get(event.error) || 'rsMicUnavailable');
+          }
+        };
+        recognition.onend = () => {
+          if (speechRec !== recognition) return;
+          speechRec = null;
+          recoverSpeechRecognition(restartMessage);
         };
         recognition.start();
-      } catch (_) {
-        stopSpeechRecognition();
-        reportMicrophoneUnavailable();
+      } catch (error) {
+        reportSpeechFailure(error.name === 'NotAllowedError' || error.name === 'SecurityError'
+          ? 'rsMicPermission'
+          : 'rsMicUnavailable');
       }
     }
 
     function stopSpeechRecognition() {
+      clearTimeout(speechRetryTimer);
+      speechRetryTimer = null;
+      speechRestarts = 0;
       const recognition = speechRec;
       speechRec = null;
       if (recognition) {
         try { recognition.abort(); } catch (_) {}
       }
-      document.getElementById('rs-mic-status').classList.add('hidden');
+      showSpeechStatus();
     }
 
     /* ==========================================================================
