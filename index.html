@@ -338,12 +338,398 @@ label:has(> input[type="file"]:focus-visible) {
   overflow-y: auto;
 }
 
-#reading-screen > :not(.overflow-y-auto) {
+#reading-screen > :not(#rs-text-stage) {
   flex-shrink: 0;
 }
 
-#reading-screen > .overflow-y-auto {
-  min-height: 8rem;
+#rs-header,
+#rs-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#rs-header-student {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+#rs-header-student > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#rs-student-name,
+#rs-class-badge {
+  max-width: 100%;
+}
+
+#rs-class-badge {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#rs-tools {
+  position: relative;
+  z-index: 3;
+  padding-block: 0.375rem;
+}
+
+#rs-tool-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.rs-tool-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #dedbd5;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #292524;
+  cursor: pointer;
+}
+
+.rs-tool-toggle:hover,
+.rs-tool-toggle[aria-expanded="true"] {
+  border-color: #168060;
+  background: #e7f3ee;
+  color: #103a2d;
+}
+
+.rs-tool-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 1rem;
+  width: max-content;
+  max-width: min(22rem, calc(100% - 2rem));
+  max-height: min(16rem, 42dvh, var(--rs-tool-space, 100dvh));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #dedbd5;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #292524;
+  box-shadow: 0 4px 14px rgb(28 25 23 / 0.13);
+}
+
+.rs-tool-panel[hidden] {
+  display: none;
+}
+
+.rs-tool-panel select {
+  max-width: 100%;
+}
+
+#rs-hint {
+  width: min(21rem, calc(100% - 2rem));
+  background: #fffbeb;
+  color: #78350f;
+}
+
+#rs-hint ol {
+  padding-inline-start: 1.35rem;
+  list-style: decimal;
+}
+
+#rs-hint li + li {
+  margin-block-start: 0.35rem;
+}
+
+@media (min-width: 640px) {
+  .rs-tool {
+    position: relative;
+  }
+
+  .rs-tool-panel {
+    inset-inline-start: 0;
+    max-width: 22rem;
+  }
+
+  #rs-hint {
+    width: 21rem;
+  }
+}
+
+#rs-text-stage {
+  position: relative;
+  flex: 1 0 8rem;
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+#rs-text-area {
+  position: absolute;
+  inset: var(--rs-top, clamp(12px, 9%, 48px)) var(--rs-right, max(12px, (100% - 960px) / 2))
+         var(--rs-bottom, clamp(12px, 9%, 48px)) var(--rs-left, max(12px, (100% - 960px) / 2));
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #e0ddd3;
+  border-radius: 0.875rem;
+  background: #fcfbf7;
+}
+
+#rs-text-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(0.875rem, 3vw, 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+
+#rs-move-area {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  max-width: calc(100% - 2rem);
+  margin-block-start: 0.875rem;
+  padding: 0.2rem 0.65rem;
+  min-height: 1.875rem;
+  border: 1px solid #dad7cd;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #454237;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 750;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#rs-move-area:hover,
+#rs-move-area:focus-visible {
+  background: #e7f3ee;
+  color: #103a2d;
+}
+
+#rs-move-area:active {
+  cursor: grabbing;
+}
+
+#rs-move-area [aria-hidden] {
+  padding-inline-end: 0.3rem;
+}
+
+.rs-resizer {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+  user-select: none;
+}
+
+.rs-resizer::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: #7b796b;
+}
+
+.rs-resizer:hover::after,
+.rs-resizer:focus-visible::after {
+  background: #166348;
+}
+
+.rs-resizer[data-side="left"],
+.rs-resizer[data-side="right"] {
+  top: 18px;
+  bottom: 18px;
+  width: 24px;
+  cursor: ew-resize;
+}
+
+.rs-resizer[data-side="top"],
+.rs-resizer[data-side="bottom"] {
+  left: 18px;
+  right: 18px;
+  height: 24px;
+  cursor: ns-resize;
+}
+
+.rs-resizer[data-side="left"] { left: -10px; }
+.rs-resizer[data-side="right"] { right: -10px; }
+.rs-resizer[data-side="top"] { top: -10px; }
+.rs-resizer[data-side="bottom"] { bottom: -10px; }
+
+.rs-resizer[data-side="left"]::after,
+.rs-resizer[data-side="right"]::after {
+  width: 3px;
+  height: 24px;
+}
+
+.rs-resizer[data-side="top"]::after,
+.rs-resizer[data-side="bottom"]::after {
+  width: 24px;
+  height: 3px;
+}
+
+.rs-corner {
+  width: 26px;
+  height: 26px;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.rs-corner::after {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #fcfbf7;
+}
+
+.rs-corner[data-x="left"] { left: -10px; }
+.rs-corner[data-x="right"] { right: -10px; }
+.rs-corner[data-y="top"] { top: -10px; }
+.rs-corner[data-y="bottom"] { bottom: -10px; }
+
+.rs-corner[data-x="left"][data-y="top"],
+.rs-corner[data-x="right"][data-y="bottom"] {
+  cursor: nwse-resize;
+}
+
+.rs-corner[data-x="right"][data-y="top"],
+.rs-corner[data-x="left"][data-y="bottom"] {
+  cursor: nesw-resize;
+}
+
+#rs-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.5rem 0.75rem max(0.5rem, env(safe-area-inset-bottom));
+}
+
+#rs-footer-row,
+#rs-footer-stats,
+#rs-footer-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#rs-footer-row {
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+#rs-footer-stats {
+  gap: 0.25rem 0.85rem;
+}
+
+#rs-last-stat {
+  max-width: 12rem;
+}
+
+#rs-stat-lastword {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#rs-footer-action {
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+
+#rs-footer-action > button {
+  min-height: 2.375rem;
+}
+
+#rs-timer-display {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#rs-time-up {
+  position: fixed;
+  inset: 0;
+  z-index: 8250;
+  overflow: auto;
+  padding: 1rem;
+  background: #1c1917a8;
+}
+
+#rs-time-up > div {
+  width: min(100%, 25rem);
+  margin: auto;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #1f1d1a;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  #rs-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  #rs-header-actions > button {
+    min-height: 2.25rem;
+    padding: 0.4rem 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  #rs-footer-action {
+    justify-content: flex-start;
+    margin-inline-start: 0;
+  }
+
+  #rs-footer-action > button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+
+  #rs-timer-display {
+    min-width: 4.25rem;
+    padding-inline: 0.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 639px) and (max-height: 420px) {
+  #rs-header-student {
+    flex-basis: 10rem;
+  }
+
+  #rs-header-actions {
+    width: 58%;
+  }
+
+  #rs-tools {
+    padding-inline: 0.5rem;
+    column-gap: 0.375rem;
+  }
+
+  #rs-tool-buttons {
+    gap: 0.25rem;
+  }
+}
+
+@media (max-height: 510px) {
+  #rs-text-scroll {
+    padding-block: 0.75rem;
+  }
 }
 
 
@@ -623,8 +1009,8 @@ label:has(> input[type="file"]:focus-visible) {
        ========================================================================== -->
   <div id="reading-screen" role="dialog" aria-labelledby="rs-text-title" tabindex="-1" class="fixed inset-0 z-[7000] hidden flex-col h-screen overflow-hidden">
     <!-- Верхняя компактная панель -->
-    <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-white border-b border-stone-200 shadow-sm">
-      <div class="flex items-center gap-3 min-w-0">
+    <div id="rs-header" class="px-4 sm:px-6 py-2.5 bg-white border-b border-stone-200 shadow-sm">
+      <div id="rs-header-student" class="flex items-center gap-3">
         <button onclick="closeReadingScreen()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm cursor-pointer" data-i18n="rsExit">← Выйти</button>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
@@ -635,48 +1021,68 @@ label:has(> input[type="file"]:focus-visible) {
         </div>
       </div>
 
-      <!-- Таймер и кнопки управления чтением -->
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <div id="rs-timer-display" class="font-mono text-2xl sm:text-3xl font-black px-4 py-1.5 rounded-2xl bg-stone-900 text-white tracking-wider min-w-[110px] text-center">
-          00:00
-        </div>
-        <button id="rs-btn-start" onclick="startReadingTimer()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsStart">▶ Начать чтение</button>
-        <button id="rs-btn-pause" onclick="pauseReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsPause">⏸ Пауза</button>
-        <button id="rs-btn-finish" onclick="finishReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsFinish">⏹ Завершить</button>
+      <div id="rs-header-actions">
+        <button id="rs-reset-bounds" type="button" onclick="resetReadingBounds()" class="btn-secondary text-sm" data-i18n="rsResetArea">Вернуть расположение поля текста</button>
+        <button id="rs-fullscreen" type="button" onclick="toggleReadingFullscreen()" class="btn-secondary text-sm" aria-pressed="false" data-i18n="rsFullscreen">⛶ На весь экран</button>
       </div>
     </div>
 
-    <!-- Панель настроек читаемости и учёта ошибок -->
-    <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-2.5 bg-stone-50 border-b border-stone-200 text-xs sm:text-sm">
-      <!-- Типографика -->
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-stone-200">
-          <span class="text-stone-500 font-semibold" data-i18n="rsFont">Шрифт:</span>
-          <button onclick="adjustReadingFont(-2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">A-</button>
-          <span id="rs-font-size-label" class="font-bold w-11 text-center">26px</span>
-          <button onclick="adjustReadingFont(2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">A+</button>
+    <!-- Настройки чтения открываются поверх текста -->
+    <div id="rs-tools" class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 bg-stone-50 border-b border-stone-200 text-xs sm:text-sm">
+      <div id="rs-tool-buttons">
+        <div class="rs-tool">
+          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-font-panel" aria-label="Шрифт" title="Шрифт" data-i18n-label="rsToolFont" data-i18n-title="rsToolFont">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 8.5 5 14 19M5 14h7M16 19l2.5-7 2.5 7M17 17h3"/></svg>
+          </button>
+          <div id="rs-font-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
+            <span class="text-stone-500 font-semibold" data-i18n="rsFont">Шрифт:</span>
+            <button type="button" onclick="adjustReadingFont(-2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer" aria-label="Уменьшить шрифт" data-i18n-label="rsFontDecrease">A−</button>
+            <span id="rs-font-size-label" aria-live="polite" class="font-bold w-11 text-center">26px</span>
+            <button type="button" onclick="adjustReadingFont(2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer" aria-label="Увеличить шрифт" data-i18n-label="rsFontIncrease">A+</button>
+          </div>
         </div>
 
-        <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-stone-200">
-          <label for="rs-line-height" class="text-stone-500 font-semibold" data-i18n="rsLineHeight">Интервал:</label>
-          <select id="rs-line-height" onchange="applyReadingTypography()" class="bg-transparent font-bold focus:outline-none cursor-pointer">
-            <option value="1.5" data-i18n="rsLhCompact">Компактный</option>
-            <option value="1.85" selected data-i18n="rsLhNormal">Обычный</option>
-            <option value="2.25" data-i18n="rsLhWide">Широкий</option>
-          </select>
+        <div class="rs-tool">
+          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-line-panel" aria-label="Межстрочный интервал" title="Межстрочный интервал" data-i18n-label="rsToolLine" data-i18n-title="rsToolLine">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4v16M3 7l3-3 3 3M3 17l3 3 3-3M13 6h8M13 12h8M13 18h8"/></svg>
+          </button>
+          <div id="rs-line-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
+            <label for="rs-line-height" class="text-stone-500 font-semibold" data-i18n="rsLineHeight">Интервал:</label>
+            <select id="rs-line-height" onchange="applyReadingTypography()" class="bg-transparent font-bold cursor-pointer">
+              <option value="1.5" data-i18n="rsLhCompact">Компактный</option>
+              <option value="1.85" selected data-i18n="rsLhNormal">Обычный</option>
+              <option value="2.25" data-i18n="rsLhWide">Широкий</option>
+            </select>
+          </div>
         </div>
 
-        <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-stone-200">
-          <label for="rs-para-spacing" class="text-stone-500 font-semibold" data-i18n="rsParagraphs">Абзацы:</label>
-          <select id="rs-para-spacing" onchange="applyReadingTypography()" class="bg-transparent font-bold focus:outline-none cursor-pointer">
-            <option value="0.8em" data-i18n="rsParaSmall">Малый</option>
-            <option value="1.35em" selected data-i18n="rsParaMedium">Средний</option>
-            <option value="2em" data-i18n="rsParaLarge">Большой</option>
-          </select>
+        <div class="rs-tool">
+          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-para-panel" aria-label="Абзацы" title="Абзацы" data-i18n-label="rsToolParagraphs" data-i18n-title="rsToolParagraphs">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5h-7a4 4 0 0 0 0 8h1M14 5v14M18 5v14M4 17h5M4 20h5"/></svg>
+          </button>
+          <div id="rs-para-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
+            <label for="rs-para-spacing" class="text-stone-500 font-semibold" data-i18n="rsParagraphs">Абзацы:</label>
+            <select id="rs-para-spacing" onchange="applyReadingTypography()" class="bg-transparent font-bold cursor-pointer">
+              <option value="0.8em" data-i18n="rsParaSmall">Малый</option>
+              <option value="1.35em" selected data-i18n="rsParaMedium">Средний</option>
+              <option value="2em" data-i18n="rsParaLarge">Большой</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rs-tool">
+          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-hint" aria-label="Как пользоваться" title="Как пользоваться" data-i18n-label="rsToolHelp" data-i18n-title="rsToolHelp">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 1.8-2.9 2-2.9 4M12 17h.01"/></svg>
+          </button>
+          <div id="rs-hint" class="rs-tool-panel" hidden tabindex="0" role="region" aria-label="Как пользоваться" data-i18n-label="rsToolHelp">
+            <ol>
+              <li data-i18n="rsHelpStart">Нажмите «Начать чтение» внизу. При необходимости поставьте таймер на паузу.</li>
+              <li data-i18n="rsHelpResize">Потяните за край или угол, чтобы изменить размер. Чтобы сдвинуть весь блок, потяните за ручку «Переместить». Если поле ушло за границы, нажмите «Вернуть расположение поля текста». Шрифт, интервал и абзацы настраиваются кнопками сверху.</li>
+              <li data-i18n="rsHelpResult">После окончания отметьте последнее прочитанное слово и нажмите «Показать итог».</li>
+            </ol>
+          </div>
         </div>
       </div>
-
-      <!-- Учёт ошибок -->
       <div class="flex flex-wrap items-center gap-3">
         <!-- Необязательный учёт ошибок (ВЫКЛ по умолчанию) -->
         <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-stone-200">
@@ -685,34 +1091,42 @@ label:has(> input[type="file"]:focus-visible) {
             <span data-i18n="rsTrackErrors">Учитывать ошибки</span>
           </label>
           <div id="rs-errors-controls" class="hidden items-center gap-1.5 pl-2 border-l border-stone-200">
-            <button onclick="changeManualErrors(-1)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">−</button>
-            <span id="rs-errors-count" class="font-extrabold text-rose-600 min-w-[20px] text-center">0</span>
-            <button onclick="changeManualErrors(1)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">+</button>
+            <button type="button" onclick="changeManualErrors(-1)" aria-label="Уменьшить число ошибок" data-i18n-label="rsErrorDecrease" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">−</button>
+            <span id="rs-errors-count" aria-live="polite" class="font-extrabold text-rose-600 min-w-[20px] text-center">0</span>
+            <button type="button" onclick="changeManualErrors(1)" aria-label="Увеличить число ошибок" data-i18n-label="rsErrorIncrease" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">+</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Подсказка над текстом -->
-    <div class="px-4 sm:px-6 py-2 bg-amber-50/80 border-b border-amber-200/70 text-center text-xs sm:text-sm text-amber-900 font-semibold">
-      <span data-i18n="rsHint">💡 После чтения нажмите на последнее прочитанное учеником слово — все слова до него подсветятся автоматически.</span>
-    </div>
-
-    <!-- Область текста для ребёнка -->
-    <div class="flex-1 overflow-y-auto px-4 sm:px-10 md:px-16 py-6 sm:py-10">
-      <div class="max-w-4xl mx-auto">
-        <h2 id="rs-text-title" class="font-serif-book text-2xl sm:text-3xl font-bold text-center text-stone-900 mb-2"></h2>
-        <div id="rs-text-author" class="text-center text-sm text-stone-500 italic mb-6"></div>
-        <div id="rs-text-container" class="font-serif-book text-stone-900 select-none">
-          <!-- Слова генерируются динамически -->
+    <!-- Поле можно перемещать и растягивать внутри этой области -->
+    <div id="rs-text-stage">
+      <div id="rs-text-area">
+        <div class="rs-resizer" data-side="left" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" data-i18n-label="rsResizeLeft" data-i18n-title="rsResizeLeft"></div>
+        <div class="rs-resizer" data-side="right" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" data-i18n-label="rsResizeRight" data-i18n-title="rsResizeRight"></div>
+        <div class="rs-resizer" data-side="top" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" data-i18n-label="rsResizeTop" data-i18n-title="rsResizeTop"></div>
+        <div class="rs-resizer" data-side="bottom" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" data-i18n-label="rsResizeBottom" data-i18n-title="rsResizeBottom"></div>
+        <button type="button" class="rs-resizer rs-corner" data-x="left" data-y="top" data-i18n-label="rsCornerTopLeft" data-i18n-title="rsCornerTopLeft"></button>
+        <button type="button" class="rs-resizer rs-corner" data-x="right" data-y="top" data-i18n-label="rsCornerTopRight" data-i18n-title="rsCornerTopRight"></button>
+        <button type="button" class="rs-resizer rs-corner" data-x="left" data-y="bottom" data-i18n-label="rsCornerBottomLeft" data-i18n-title="rsCornerBottomLeft"></button>
+        <button type="button" class="rs-resizer rs-corner" data-x="right" data-y="bottom" data-i18n-label="rsCornerBottomRight" data-i18n-title="rsCornerBottomRight"></button>
+        <button type="button" id="rs-move-area" aria-label="Переместить область текста. Можно пользоваться стрелками на клавиатуре." data-i18n-label="rsMoveAreaLabel" data-i18n-title="rsMoveAreaLabel">
+          <span aria-hidden="true">✥</span><span data-i18n="rsMoveArea">Переместить</span>
+        </button>
+        <div id="rs-text-scroll">
+          <h2 id="rs-text-title" class="font-serif-book text-2xl sm:text-3xl font-bold text-center text-stone-900 mb-2"></h2>
+          <div id="rs-text-author" class="text-center text-sm text-stone-500 italic mb-6"></div>
+          <div id="rs-text-container" class="font-serif-book text-stone-900 select-none">
+            <!-- Слова генерируются динамически -->
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Нижняя панель статуса -->
-    <div class="bg-white border-t border-stone-200 px-4 sm:px-6 py-3 shadow-lg">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm">
+    <!-- Таймер, управление и статус -->
+    <div id="rs-footer" class="bg-white border-t border-stone-200 shadow-lg">
+      <div id="rs-footer-row" class="max-w-6xl mx-auto">
+        <div id="rs-footer-stats" class="text-sm">
           <div>
             <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatRead">Прочитано</div>
             <div class="text-lg font-black text-emerald-700"><span id="rs-stat-read">0</span> <span class="text-xs font-semibold text-stone-500" data-i18n="wordsUnit">слов</span></div>
@@ -725,15 +1139,31 @@ label:has(> input[type="file"]:focus-visible) {
             <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatDone">Выполнено</div>
             <div class="text-lg font-black text-sky-700"><span id="rs-stat-percent">0</span>%</div>
           </div>
-          <div class="hidden sm:block">
+          <div id="rs-last-stat" class="hidden sm:block">
             <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatLastWord">Последнее слово</div>
             <div id="rs-stat-lastword" class="text-sm font-bold text-stone-700">—</div>
           </div>
         </div>
-        <button onclick="openResultSummaryModal()" class="btn-primary !py-3 !px-6 text-base shadow-md">
-          <span data-i18n="rsShowResult">✨ Показать итог</span>
-        </button>
+        <div id="rs-footer-action">
+          <div id="rs-timer-display" role="timer" aria-label="Таймер" data-i18n-label="rsTimerLabel" class="font-mono text-2xl sm:text-3xl font-black px-4 py-1.5 rounded-2xl bg-stone-900 text-white tracking-wider min-w-[110px] text-center">
+            00:00
+          </div>
+          <button id="rs-btn-start" type="button" onclick="startReadingTimer()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsStart">▶ Начать чтение</button>
+          <button id="rs-btn-pause" type="button" onclick="pauseReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsPause">⏸ Пауза</button>
+          <button id="rs-btn-finish" type="button" onclick="finishReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsFinish">⏹ Завершить</button>
+          <button type="button" onclick="openResultSummaryModal()" class="btn-primary text-sm shadow-md">
+            <span data-i18n="rsShowResult">✨ Показать итог</span>
+          </button>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <div id="rs-time-up" class="hidden" role="alertdialog" aria-labelledby="rs-time-up-title" aria-describedby="rs-time-up-body" tabindex="-1">
+    <div>
+      <h2 id="rs-time-up-title" class="text-2xl font-extrabold mb-2" data-i18n="rsTimeUpTitle">Время вышло!</h2>
+      <p id="rs-time-up-body" class="mb-5" data-i18n="rsTimeUpBody">Отметьте последнее слово, которое прочитал ученик.</p>
+      <button type="button" id="rs-time-up-ok" onclick="dismissReadingTimeUp()" class="btn-primary" data-i18n="rsTimeUpOK">Понятно</button>
     </div>
   </div>
 
@@ -818,6 +1248,35 @@ label:has(> input[type="file"]:focus-visible) {
        ========================================================================== */
     const I18N = {
       ru: {
+        rsFullscreen: "⛶ На весь экран",
+        rsFullscreenExit: "Выйти из полноэкранного режима",
+        rsFullscreenUnavailable: "Полноэкранный режим недоступен в этом браузере.",
+        rsTimerLabel: "Таймер",
+        rsTimeUpTitle: "Время вышло!",
+        rsTimeUpBody: "Отметьте последнее слово, которое прочитал ученик.",
+        rsTimeUpOK: "Понятно",
+        rsToolFont: "Шрифт",
+        rsToolLine: "Межстрочный интервал",
+        rsToolParagraphs: "Абзацы",
+        rsToolHelp: "Как пользоваться",
+        rsFontDecrease: "Уменьшить размер шрифта",
+        rsFontIncrease: "Увеличить размер шрифта",
+        rsErrorDecrease: "Уменьшить число ошибок",
+        rsErrorIncrease: "Увеличить число ошибок",
+        rsHelpStart: "Нажмите «Начать чтение» под текстом. При необходимости нажмите «Пауза».",
+        rsHelpResize: "Перетащите край или угол поля, чтобы изменить его размер. Ручка «Переместить» сдвигает всё поле. Чтобы вернуть его на исходное место, нажмите «Вернуть расположение поля текста». Кнопки над текстом меняют шрифт, интервал и абзацы.",
+        rsHelpResult: "Когда чтение закончится, отметьте последнее прочитанное слово и нажмите «Показать итог».",
+        rsResetArea: "Вернуть расположение поля текста",
+        rsMoveArea: "Переместить",
+        rsMoveAreaLabel: "Переместить поле текста. Можно использовать клавиши со стрелками.",
+        rsResizeLeft: "Левая граница поля текста",
+        rsResizeRight: "Правая граница поля текста",
+        rsResizeTop: "Верхняя граница поля текста",
+        rsResizeBottom: "Нижняя граница поля текста",
+        rsCornerTopLeft: "Верхний левый угол поля текста",
+        rsCornerTopRight: "Верхний правый угол поля текста",
+        rsCornerBottomLeft: "Нижний левый угол поля текста",
+        rsCornerBottomRight: "Нижний правый угол поля текста",
         navHelp: "Как пользоваться",
         helpFirstCheck: "Первая проверка чтения",
         helpStep1Title: "Создайте класс",
@@ -888,7 +1347,6 @@ label:has(> input[type="file"]:focus-visible) {
         rsParaMedium: 'Средний',
         rsParaLarge: 'Большой',
         rsTrackErrors: 'Учитывать ошибки',
-        rsHint: '💡 После чтения нажмите на последнее прочитанное учеником слово — все слова до него подсветятся автоматически.',
         rsStatRead: 'Прочитано',
         wordsUnit: 'слов',
         wpmShort: 'сл/мин',
@@ -897,7 +1355,6 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatDone: 'Выполнено',
         rsStatLastWord: 'Последнее слово',
         rsShowResult: '✨ Показать итог',
-        rsTimeUp: 'Время вышло! Укажите последнее прочитанное слово.',
         rsSelectWordWarn: 'Нажмите на последнее прочитанное учеником слово в тексте',
         rsTextMeta: 'Текст: «{title}» ({count} слов) • {quarter} четверть',
 
@@ -1273,6 +1730,35 @@ label:has(> input[type="file"]:focus-visible) {
       },
 
       kk: {
+        rsFullscreen: "⛶ Толық экран",
+        rsFullscreenExit: "Толық экраннан шығу",
+        rsFullscreenUnavailable: "Бұл браузерде толық экран режимі қолжетімсіз.",
+        rsTimerLabel: "Таймер",
+        rsTimeUpTitle: "Уақыт аяқталды!",
+        rsTimeUpBody: "Оқушы оқыған соңғы сөзді белгілеңіз.",
+        rsTimeUpOK: "Түсінікті",
+        rsToolFont: "Қаріп",
+        rsToolLine: "Жол аралығы",
+        rsToolParagraphs: "Азат жол",
+        rsToolHelp: "Пайдалану нұсқаулығы",
+        rsFontDecrease: "Қаріп өлшемін кішірейту",
+        rsFontIncrease: "Қаріп өлшемін үлкейту",
+        rsErrorDecrease: "Қателер санын азайту",
+        rsErrorIncrease: "Қателер санын көбейту",
+        rsHelpStart: "Мәтіннің астындағы «Оқуды бастау» түймесін басыңыз. Қажет болса, «Кідірту» түймесін басыңыз.",
+        rsHelpResize: "Мәтін аймағының өлшемін өзгерту үшін шетін немесе бұрышын сүйреңіз. «Жылжыту» тұтқасы бүкіл аймақты жылжытады. Бастапқы орнына қайтару үшін «Мәтін аймағын орнына қайтару» түймесін басыңыз. Мәтін үстіндегі түймелер қаріпті, жол аралығын және азат жол аралығын реттейді.",
+        rsHelpResult: "Оқу аяқталғанда оқылған соңғы сөзді белгілеңіз де, «Нәтижені көрсету» түймесін басыңыз.",
+        rsResetArea: "Мәтін аймағын орнына қайтару",
+        rsMoveArea: "Жылжыту",
+        rsMoveAreaLabel: "Мәтін аймағын жылжыту. Пернетақтадағы көрсеткі пернелерін қолдануға болады.",
+        rsResizeLeft: "Мәтін аймағының сол жақ шеті",
+        rsResizeRight: "Мәтін аймағының оң жақ шеті",
+        rsResizeTop: "Мәтін аймағының жоғарғы шеті",
+        rsResizeBottom: "Мәтін аймағының төменгі шеті",
+        rsCornerTopLeft: "Мәтін аймағының жоғарғы сол жақ бұрышы",
+        rsCornerTopRight: "Мәтін аймағының жоғарғы оң жақ бұрышы",
+        rsCornerBottomLeft: "Мәтін аймағының төменгі сол жақ бұрышы",
+        rsCornerBottomRight: "Мәтін аймағының төменгі оң жақ бұрышы",
         navHelp: "Пайдалану нұсқаулығы",
         helpFirstCheck: "Оқуды алғаш рет тексеру",
         helpStep1Title: "Сынып құрыңыз",
@@ -1343,7 +1829,6 @@ label:has(> input[type="file"]:focus-visible) {
         rsParaMedium: 'Орташа',
         rsParaLarge: 'Үлкен',
         rsTrackErrors: 'Қателерді есептеу',
-        rsHint: '💡 Оқып болған соң оқушы оқыған соңғы сөзді басыңыз — оған дейінгі барлық сөз автоматты түрде белгіленеді.',
         rsStatRead: 'Оқылды',
         wordsUnit: 'сөз',
         wpmShort: 'сөз/мин',
@@ -1352,7 +1837,6 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatDone: 'Орындалды',
         rsStatLastWord: 'Соңғы сөз',
         rsShowResult: '✨ Нәтижені көрсету',
-        rsTimeUp: 'Уақыт аяқталды! Оқылған соңғы сөзді белгілеңіз.',
         rsSelectWordWarn: 'Мәтіннен оқушы оқыған соңғы сөзді басыңыз',
         rsTextMeta: 'Мәтін: «{title}» ({count} сөз) • {quarter}-тоқсан',
 
@@ -1728,6 +2212,35 @@ label:has(> input[type="file"]:focus-visible) {
       },
 
       en: {
+        rsFullscreen: "⛶ Full screen",
+        rsFullscreenExit: "Exit full screen",
+        rsFullscreenUnavailable: "Full screen is unavailable in this browser.",
+        rsTimerLabel: "Timer",
+        rsTimeUpTitle: "Time is up!",
+        rsTimeUpBody: "Select the last word the student read.",
+        rsTimeUpOK: "OK",
+        rsToolFont: "Font",
+        rsToolLine: "Line spacing",
+        rsToolParagraphs: "Paragraphs",
+        rsToolHelp: "How to use",
+        rsFontDecrease: "Decrease font size",
+        rsFontIncrease: "Increase font size",
+        rsErrorDecrease: "Decrease the error count",
+        rsErrorIncrease: "Increase the error count",
+        rsHelpStart: "Select Start Reading below the text. Select Pause if needed.",
+        rsHelpResize: "Drag an edge or corner to resize the text area. Drag the Move handle to move the whole area. Select Reset text area position to return it to its original location. Use the buttons above the text to adjust the font, line spacing and paragraph spacing.",
+        rsHelpResult: "When reading ends, select the last word read and choose Show Result.",
+        rsResetArea: "Reset text area position",
+        rsMoveArea: "Move",
+        rsMoveAreaLabel: "Move the text area. Use the arrow keys to move it.",
+        rsResizeLeft: "Left edge of text area",
+        rsResizeRight: "Right edge of text area",
+        rsResizeTop: "Top edge of text area",
+        rsResizeBottom: "Bottom edge of text area",
+        rsCornerTopLeft: "Top-left corner of text area",
+        rsCornerTopRight: "Top-right corner of text area",
+        rsCornerBottomLeft: "Bottom-left corner of text area",
+        rsCornerBottomRight: "Bottom-right corner of text area",
         navHelp: "How to use",
         helpFirstCheck: "Your first reading check",
         helpStep1Title: "Create a class",
@@ -1798,7 +2311,6 @@ label:has(> input[type="file"]:focus-visible) {
         rsParaMedium: 'Medium',
         rsParaLarge: 'Large',
         rsTrackErrors: 'Track errors',
-        rsHint: '💡 After reading, tap the last word read by the student — all preceding words will highlight automatically.',
         rsStatRead: 'Words read',
         wordsUnit: 'words',
         wpmShort: 'wpm',
@@ -1807,7 +2319,6 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatDone: 'Completed',
         rsStatLastWord: 'Last word',
         rsShowResult: '✨ Show Result',
-        rsTimeUp: 'Time is up! Tap the last word read by the student.',
         rsSelectWordWarn: 'Tap the last word read by the student in the text',
         rsTextMeta: 'Text: «{title}» ({count} words) • Quarter {quarter}',
 
@@ -2236,6 +2747,9 @@ label:has(> input[type="file"]:focus-visible) {
       });
       document.querySelectorAll('[data-i18n-label]').forEach(el => {
         el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        el.title = t(el.dataset.i18nTitle);
       });
     }
 
@@ -2814,6 +3328,62 @@ label:has(> input[type="file"]:focus-visible) {
       }
     }
 
+    let activeReadingTool = null;
+
+    function closeReadingTool({ restoreFocus = false } = {}) {
+      if (!activeReadingTool) return false;
+      const { button, panel } = activeReadingTool;
+      activeReadingTool = null;
+      button.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      if (restoreFocus) button.focus({ preventScroll: true });
+      return true;
+    }
+
+    function initReadingTools() {
+      const toolbar = document.getElementById('rs-tool-buttons');
+      if (!toolbar) return;
+      const reader = document.getElementById('reading-screen');
+      const footer = document.getElementById('rs-footer');
+      const fitPanel = () => {
+        const panel = activeReadingTool?.panel;
+        if (!panel) return;
+        const available = Math.min(window.innerHeight, footer.getBoundingClientRect().top)
+          - panel.getBoundingClientRect().top - 8;
+        panel.style.setProperty('--rs-tool-space', Math.max(32, Math.floor(available)) + 'px');
+      };
+
+      reader.addEventListener('scroll', fitPanel, { passive: true });
+      window.addEventListener('resize', fitPanel);
+      if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(fitPanel);
+        observer.observe(document.getElementById('rs-tools'));
+        observer.observe(footer);
+      }
+
+      toolbar.addEventListener('click', event => {
+        const button = event.target.closest('.rs-tool-toggle');
+        if (!button) return;
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        if (!panel) return;
+
+        const wasOpen = activeReadingTool?.button === button;
+        closeReadingTool();
+        if (wasOpen) return;
+
+        activeReadingTool = { button, panel };
+        button.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+        fitPanel();
+      });
+
+      document.addEventListener('click', event => {
+        if (!activeReadingTool) return;
+        const { button, panel } = activeReadingTool;
+        if (!button.contains(event.target) && !panel.contains(event.target)) closeReadingTool();
+      });
+    }
+
     function handleOverlayKeyboard(event) {
       const active = overlayStack.at(-1)?.element;
       const menuOpen = document.getElementById('mobile-menu-btn').getAttribute('aria-expanded') === 'true';
@@ -2822,7 +3392,8 @@ label:has(> input[type="file"]:focus-visible) {
           'confirm-modal': () => document.getElementById('confirm-cancel-btn').click(),
           'form-modal': closeFormModal,
           'result-modal': closeResultModal,
-          'reading-screen': closeReadingScreen
+          'rs-time-up': dismissReadingTimeUp,
+          'reading-screen': handleReadingEscape
         };
         if (active) closeActions[active.id]();
         else if (menuOpen) toggleMobileSidebar(false);
@@ -4842,7 +5413,55 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
        ========================================================================== */
     let rsSession = null;
     let rsTimerTimeout = null;
+    let readingAlarmAudio = null;
     let rsFontSize = 26;
+
+    function dismissReadingTimeUp() {
+      deactivateOverlay(document.getElementById('rs-time-up'));
+    }
+
+    function prepareReadingAlarm() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        readingAlarmAudio ??= new AudioContext();
+        if (readingAlarmAudio.state !== 'running') readingAlarmAudio.resume().catch(() => {});
+      } catch {
+        // The visual alert remains available when audio is unavailable.
+      }
+    }
+
+    function playReadingAlarm() {
+      const audio = readingAlarmAudio;
+      if (audio?.state !== 'running') return;
+      try {
+        const tone = audio.createOscillator();
+        const gain = audio.createGain();
+        const start = audio.currentTime;
+        const end = start + 0.3;
+        tone.frequency.setValueAtTime(740, start);
+        tone.frequency.setValueAtTime(990, start + 0.13);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, end);
+        tone.connect(gain);
+        gain.connect(audio.destination);
+        tone.onended = () => {
+          tone.disconnect();
+          gain.disconnect();
+        };
+        tone.start(start);
+        tone.stop(end);
+      } catch {
+        // The visual alert is independent of the sound.
+      }
+    }
+
+    function releaseReadingAlarm() {
+      const audio = readingAlarmAudio;
+      readingAlarmAudio = null;
+      if (audio && audio.state !== 'closed') audio.close().catch(() => {});
+    }
 
     function getReadingTokens(text) {
       return typeof text === 'string' ? (text.match(/\S+/gu) || []) : [];
@@ -4850,6 +5469,273 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
 
     function isReadingWord(token) {
       return /[\p{L}\p{N}]/u.test(token);
+    }
+
+    // Reading geometry is transient. In the default layout CSS supplies responsive insets.
+    const readingStage = document.getElementById('rs-text-stage');
+    const readingArea = document.getElementById('rs-text-area');
+    const readingEdgeHandles = [...readingArea.querySelectorAll('.rs-resizer[data-side]')];
+    const readingHandleSelector = '.rs-resizer, #rs-move-area';
+    const readingSides = ['left', 'right', 'top', 'bottom'];
+    const readingDirections = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1]
+    };
+    let readingBounds = null;
+    let readingStageSize = null;
+    let readingGeometryDrag = null;
+
+    function clampReadingCoordinate(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function readingAxisLimits(span, minimum) {
+      // Allow the field to move out of the clipped stage and keep Reset available outside it.
+      return { start: -span, end: 2 * span, minSize: Math.max(1, Math.min(minimum, Math.floor(span * 0.75))) };
+    }
+
+    function getReadingLimits(size) {
+      return {
+        x: readingAxisLimits(size.width, 240),
+        y: readingAxisLimits(size.height, 96)
+      };
+    }
+
+    function getReadingEdgeRange(edge, bounds, limits) {
+      switch (edge) {
+        case 'left': return [limits.x.start, bounds.right - limits.x.minSize];
+        case 'right': return [bounds.left + limits.x.minSize, limits.x.end];
+        case 'top': return [limits.y.start, bounds.bottom - limits.y.minSize];
+        case 'bottom': return [bounds.top + limits.y.minSize, limits.y.end];
+      }
+    }
+
+    function measureReadingBounds() {
+      const stage = readingStage.getBoundingClientRect();
+      const area = readingArea.getBoundingClientRect();
+      const x = stage.left + readingStage.clientLeft;
+      const y = stage.top + readingStage.clientTop;
+      return { left: area.left - x, right: area.right - x, top: area.top - y, bottom: area.bottom - y };
+    }
+
+    function updateReadingSliders(bounds, size) {
+      const limits = getReadingLimits(size);
+      for (const handle of readingEdgeHandles) {
+        const side = handle.dataset.side;
+        const [min, max] = getReadingEdgeRange(side, bounds, limits);
+        const vertical = side === 'top' || side === 'bottom';
+        const first = vertical ? size.height - max : min;
+        const last = vertical ? size.height - min : max;
+        const current = vertical ? size.height - bounds[side] : bounds[side];
+        handle.setAttribute('aria-valuemin', String(Math.floor(Math.min(first, current))));
+        handle.setAttribute('aria-valuemax', String(Math.ceil(Math.max(last, current))));
+        handle.setAttribute('aria-valuenow', String(Math.round(current)));
+      }
+    }
+
+    function applyReadingBounds(bounds) {
+      const size = readingStageSize;
+      readingBounds = bounds;
+      readingArea.style.setProperty('--rs-left', bounds.left + 'px');
+      readingArea.style.setProperty('--rs-right', size.width - bounds.right + 'px');
+      readingArea.style.setProperty('--rs-top', bounds.top + 'px');
+      readingArea.style.setProperty('--rs-bottom', size.height - bounds.bottom + 'px');
+      updateReadingSliders(bounds, size);
+    }
+
+    function resizeReadingAxis(start, end, oldSpan, newSpan, minimum) {
+      const limits = readingAxisLimits(newSpan, minimum);
+      const ratio = newSpan / oldSpan;
+      const length = Math.max(limits.minSize, (end - start) * ratio);
+      const center = (start + end) * ratio / 2;
+      const newStart = clampReadingCoordinate(center - length / 2, limits.start, limits.end - length);
+      return [newStart, newStart + length];
+    }
+
+    function refreshReadingBounds() {
+      if (!rsSession) return;
+      const size = { width: readingStage.clientWidth, height: readingStage.clientHeight };
+      if (!size.width || !size.height) return;
+      const previous = readingStageSize;
+      if (previous?.width === size.width && previous.height === size.height) return;
+      readingStageSize = size;
+
+      if (!readingBounds || !previous) {
+        updateReadingSliders(measureReadingBounds(), size);
+        return;
+      }
+
+      stopReadingGeometryDrag();
+      const [left, right] = resizeReadingAxis(readingBounds.left, readingBounds.right, previous.width, size.width, 240);
+      const [top, bottom] = resizeReadingAxis(readingBounds.top, readingBounds.bottom, previous.height, size.height, 96);
+      applyReadingBounds({ left, right, top, bottom });
+    }
+
+    function clearReadingBounds() {
+      stopReadingGeometryDrag();
+      readingBounds = null;
+      readingStageSize = null;
+      for (const side of readingSides) readingArea.style.removeProperty('--rs-' + side);
+    }
+
+    function resetReadingBounds() {
+      clearReadingBounds();
+      refreshReadingBounds();
+    }
+
+    function updateReadingGeometry(handle, original, horizontal, vertical, boundary) {
+      const limits = getReadingLimits(readingStageSize);
+      const bounds = { ...original };
+      if (handle.id === 'rs-move-area') {
+        const dx = clampReadingCoordinate(horizontal, limits.x.start - bounds.left, limits.x.end - bounds.right);
+        const dy = clampReadingCoordinate(vertical, limits.y.start - bounds.top, limits.y.end - bounds.bottom);
+        bounds.left += dx;
+        bounds.right += dx;
+        bounds.top += dy;
+        bounds.bottom += dy;
+      } else {
+        const side = handle.dataset.side;
+        const edges = side ? [side] : [handle.dataset.x, handle.dataset.y];
+        for (const edge of edges) {
+          const isVertical = edge === 'top' || edge === 'bottom';
+          const delta = isVertical ? vertical : horizontal;
+          if (!delta && !boundary) continue;
+          const [min, max] = getReadingEdgeRange(edge, original, limits);
+          const start = isVertical ? max : min;
+          const end = isVertical ? min : max;
+          const target = boundary ? (boundary === 'Home' ? start : end) : original[edge] + delta;
+          bounds[edge] = clampReadingCoordinate(target, min, max);
+        }
+      }
+      applyReadingBounds(bounds);
+    }
+
+    function stopReadingGeometryDrag() {
+      const drag = readingGeometryDrag;
+      readingGeometryDrag = null;
+      if (drag?.handle.hasPointerCapture(drag.id)) drag.handle.releasePointerCapture(drag.id);
+    }
+
+    readingArea.addEventListener('pointerdown', event => {
+      const handle = event.target.closest(readingHandleSelector);
+      if (!rsSession || !handle || readingGeometryDrag || !event.isPrimary || event.button !== 0) return;
+      refreshReadingBounds();
+      if (!readingStageSize) return;
+      event.preventDefault();
+      handle.focus({ preventScroll: true });
+      try {
+        handle.setPointerCapture(event.pointerId);
+      } catch {
+        return;
+      }
+      readingGeometryDrag = {
+        handle,
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        bounds: readingBounds || measureReadingBounds()
+      };
+    });
+
+    readingArea.addEventListener('pointermove', event => {
+      const drag = readingGeometryDrag;
+      if (!drag || drag.id !== event.pointerId || !rsSession) return;
+      updateReadingGeometry(drag.handle, drag.bounds, event.clientX - drag.x, event.clientY - drag.y);
+    });
+
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      readingArea.addEventListener(type, event => {
+        if (readingGeometryDrag?.id === event.pointerId) stopReadingGeometryDrag();
+      });
+    }
+
+    readingArea.addEventListener('keydown', event => {
+      const handle = event.target.closest(readingHandleSelector);
+      if (!rsSession || !handle || readingGeometryDrag || event.altKey || event.ctrlKey || event.metaKey) return;
+      const direction = readingDirections[event.key];
+      const boundary = handle.dataset.side && (event.key === 'Home' || event.key === 'End') ? event.key : undefined;
+      if (!direction && !boundary) return;
+      const side = handle.dataset.side;
+      const vertical = side === 'top' || side === 'bottom';
+      if (side && direction && !direction[vertical ? 1 : 0]) return;
+      refreshReadingBounds();
+      if (!readingStageSize) return;
+      event.preventDefault();
+      const [dx, dy] = direction || [0, 0];
+      const step = event.shiftKey ? 36 : 12;
+      updateReadingGeometry(handle, readingBounds || measureReadingBounds(), dx * step, dy * step, boundary);
+    });
+
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(refreshReadingBounds).observe(readingStage);
+    } else {
+      window.addEventListener('resize', refreshReadingBounds);
+    }
+    window.addEventListener('blur', stopReadingGeometryDrag);
+
+    // Use the document as the fullscreen element so that the result and time-up dialogs
+    // stay visible and can receive focus over the reader.
+    let readingFullscreenOwner = null;
+    let readingFullscreenPending = false;
+
+    function isReadingFullscreen() {
+      return readingFullscreenOwner !== null &&
+        document.fullscreenElement === document.documentElement;
+    }
+
+    function updateReadingFullscreenButton() {
+      const button = document.getElementById('rs-fullscreen');
+      const active = isReadingFullscreen() && readingFullscreenOwner === rsSession;
+      const label = active ? 'rsFullscreenExit' : 'rsFullscreen';
+      button.dataset.i18n = label;
+      button.textContent = t(label);
+      button.setAttribute('aria-pressed', String(active));
+    }
+
+    async function leaveReadingFullscreen() {
+      if (isReadingFullscreen()) await document.exitFullscreen();
+    }
+
+    async function toggleReadingFullscreen() {
+      if (!rsSession || readingFullscreenPending) return;
+      const session = rsSession;
+      readingFullscreenPending = true;
+      try {
+        if (isReadingFullscreen()) {
+          await leaveReadingFullscreen();
+        } else {
+          if (!document.fullscreenEnabled || document.fullscreenElement) {
+            showToast(t('rsFullscreenUnavailable'), 'warning');
+            return;
+          }
+          readingFullscreenOwner = session;
+          await document.documentElement.requestFullscreen();
+          if (rsSession !== session) await leaveReadingFullscreen();
+        }
+      } catch {
+        if (!isReadingFullscreen()) readingFullscreenOwner = null;
+        if (rsSession === session) showToast(t('rsFullscreenUnavailable'), 'warning');
+      } finally {
+        readingFullscreenPending = false;
+        if (!document.fullscreenElement) readingFullscreenOwner = null;
+        updateReadingFullscreenButton();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && !readingFullscreenPending) readingFullscreenOwner = null;
+      updateReadingFullscreenButton();
+    });
+
+    function handleReadingEscape() {
+      if (closeReadingTool({ restoreFocus: true }) || readingFullscreenPending) return;
+      if (isReadingFullscreen()) {
+        toggleReadingFullscreen();
+        return;
+      }
+      closeReadingScreen();
     }
 
     function launchReadingScreenFromForm() {
@@ -4924,14 +5810,20 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       applyReadingTypography();
       updateReadingButtons();
       activateOverlay(document.getElementById('reading-screen'));
-      container.closest('.overflow-y-auto')?.scrollTo(0, 0);
+      resetReadingBounds();
+      document.getElementById('rs-text-scroll').scrollTo(0, 0);
     }
 
     function closeReadingScreen() {
       if (!rsSession) return;
       clearTimeout(rsTimerTimeout);
       rsTimerTimeout = null;
+      clearReadingBounds();
+      dismissReadingTimeUp();
+      releaseReadingAlarm();
       rsSession = null;
+      closeReadingTool();
+      leaveReadingFullscreen().catch(() => {});
       document.getElementById('rs-text-container').replaceChildren();
       deactivateOverlay(document.getElementById('reading-screen'));
     }
@@ -4996,7 +5888,9 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       const elapsedMs = getReadingElapsedMs();
       if (rsSession.timerMode && elapsedMs >= rsSession.timerMode * 1000) {
         finishReadingTimer();
-        showToast(t('rsTimeUp'), 'info');
+        closeReadingTool({ restoreFocus: true });
+        activateOverlay(document.getElementById('rs-time-up'), () => document.getElementById('rs-time-up-ok'));
+        playReadingAlarm();
         return;
       }
       updateTimerDisplay(elapsedMs);
@@ -5005,6 +5899,7 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
 
     function startReadingTimer() {
       if (!rsSession || (rsSession.phase !== 'idle' && rsSession.phase !== 'paused')) return;
+      if (rsSession.timerMode > 0) prepareReadingAlarm();
       rsSession.startedAt = performance.now();
       rsSession.phase = 'running';
       updateReadingButtons();
@@ -5135,6 +6030,7 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
         return;
       }
 
+      closeReadingTool();
       finishReadingTimer();
       const wordsRead = rsSession.lastWordIndex;
       const durationSec = getReadingDurationSeconds();
@@ -5404,6 +6300,7 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      initReadingTools();
       applyDesign();
       applyTranslations();
       navigate('dashboard');
