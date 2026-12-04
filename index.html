@@ -726,24 +726,38 @@ label:has(> input[type="file"]:focus-visible) {
 
 #rs-footer-right > .rs-compact-icon {
   box-sizing: border-box;
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 2.75rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.625rem;
   border: 1px solid #ddd9d2;
   border-radius: 0.75rem;
   background: #fff;
   color: #292524;
+  font-size: 0.8125rem;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-#rs-footer-right > .rs-compact-icon:hover,
-#rs-footer-right > .rs-compact-icon[aria-pressed="true"] {
-  background: #e7f3ee;
-  border-color: #76aa95;
-  color: #103a2d;
+#rs-footer-right > .rs-compact-icon:hover {
+  background: #f5f4f1;
+  border-color: #c9c6c0;
+}
+
+#rs-footer-right > .rs-compact-icon:focus-visible {
+  outline: 2px solid #57534e;
+  outline-offset: 2px;
+}
+
+#rs-footer-right > .rs-compact-icon > svg {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .rs-compact-icon .rs-contract-icon,
@@ -915,6 +929,21 @@ label:has(> input[type="file"]:focus-visible) {
 
   #print-area tr {
     break-inside: avoid;
+  }
+}
+
+.help-jump-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.help-jump-target {
+  scroll-margin-top: 4.75rem;
+}
+
+@media (min-width: 1024px) {
+  .help-jump-target {
+    scroll-margin-top: calc(var(--site-top-bar-height, 39px) + 1rem);
   }
 }
   </style>
@@ -1165,9 +1194,10 @@ label:has(> input[type="file"]:focus-visible) {
               </button>
               <div id="rs-hint" class="rs-tool-panel" hidden tabindex="0" role="region" aria-label="Как пользоваться" data-i18n-label="rsToolHelp">
                 <ol>
-                  <li data-i18n="rsHelpStart">Нажмите «Начать чтение» внизу. При необходимости поставьте таймер на паузу.</li>
-                  <li data-i18n="rsHelpResize">Потяните за край или угол, чтобы изменить размер. Чтобы сдвинуть весь блок, потяните за ручку «Переместить». Если поле ушло за границы, нажмите «Вернуть расположение поля текста». Шрифт, интервал и абзацы настраиваются кнопками снизу.</li>
-                  <li data-i18n="rsHelpResult">После окончания отметьте последнее прочитанное слово и нажмите «Показать итог».</li>
+                  <li data-i18n="rsHelpStart">Нажмите «Начать чтение» внизу, а когда ученик закончит, нажмите «Завершить». Если время вышло раньше, нажмите «Понятно».</li>
+                  <li data-i18n="rsHelpResize">Потяните за край или угол, чтобы изменить размер поля, или за ручку «Переместить», чтобы его сдвинуть. «Вернуть текст» восстановит размер и положение.</li>
+                  <li data-i18n="rsHelpErrors">Отметьте последнее прочитанное слово. При необходимости включите «Учитывать ошибки» и задайте число ошибок кнопками «−» и «+».</li>
+                  <li data-i18n="rsHelpResult">Нажмите «Показать итог», затем «Сохранить результат».</li>
                 </ol>
               </div>
             </div>
@@ -1205,8 +1235,15 @@ label:has(> input[type="file"]:focus-visible) {
           </div>
         </div>
         <div id="rs-footer-right" class="text-xs sm:text-sm">
-          <button id="rs-reset-bounds" type="button" onclick="resetReadingBounds()" class="rs-compact-icon" title="Вернуть расположение поля текста" aria-label="Вернуть расположение поля текста" data-i18n-title="rsResetArea" data-i18n-label="rsResetArea"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 1.8 7.6M4 5v5h5"/></svg></button>
-          <button id="rs-fullscreen" type="button" onclick="toggleSiteFullscreen()" class="rs-compact-icon" aria-pressed="false" title="На весь экран" aria-label="На весь экран"><svg class="rs-expand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="rs-contract-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5"/></svg></button>
+          <button id="rs-reset-bounds" type="button" onclick="resetReadingBounds()" class="rs-compact-icon" title="Вернуть расположение поля текста" aria-label="Вернуть текст" data-i18n-title="rsResetArea" data-i18n-label="rsCompactReset">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 1.8 7.6M4 5v5h5"/></svg>
+            <span class="rs-compact-label" data-i18n="rsCompactReset">Вернуть текст</span>
+          </button>
+          <button id="rs-fullscreen" type="button" onclick="toggleSiteFullscreen()" class="rs-compact-icon" aria-pressed="false" title="На весь экран" aria-label="На весь экран">
+            <svg class="rs-expand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+            <svg class="rs-contract-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5"/></svg>
+            <span class="rs-compact-label" data-i18n="rsCompactFullscreen">На весь экран</span>
+          </button>
           <!-- Необязательный учёт ошибок (ВЫКЛ по умолчанию) -->
           <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-stone-200">
             <label class="flex items-center gap-1.5 cursor-pointer font-bold text-stone-700">
@@ -1329,10 +1366,14 @@ label:has(> input[type="file"]:focus-visible) {
         rsFontIncrease: "Увеличить размер шрифта",
         rsErrorDecrease: "Уменьшить число ошибок",
         rsErrorIncrease: "Увеличить число ошибок",
-        rsHelpStart: "Нажмите «Начать чтение» под текстом. При необходимости нажмите «Пауза».",
-        rsHelpResize: "Перетащите край или угол поля, чтобы изменить его размер. Ручка «Переместить» сдвигает всё поле. Чтобы вернуть его на исходное место, нажмите «Вернуть расположение поля текста». Кнопки под текстом меняют шрифт, интервал и абзацы.",
-        rsHelpResult: "Когда чтение закончится, отметьте последнее прочитанное слово и нажмите «Показать итог».",
+        rsHelpStart: "Нажмите «Начать чтение» внизу, а когда ученик закончит, нажмите «Завершить». Если время вышло раньше, нажмите «Понятно».",
+        rsHelpResize: "Потяните за край или угол, чтобы изменить размер поля, или за ручку «Переместить», чтобы его сдвинуть. «Вернуть текст» восстановит размер и положение.",
+        rsHelpErrors: "Отметьте последнее прочитанное слово. При необходимости включите «Учитывать ошибки» и задайте число ошибок кнопками «−» и «+».",
+        rsHelpResult: "Нажмите «Показать итог», затем «Сохранить результат».",
         rsResetArea: "Вернуть расположение поля текста",
+        rsCompactReset: "Вернуть текст",
+        rsCompactFullscreen: "На весь экран",
+        rsCompactExitFullscreen: "Свернуть",
         rsMoveArea: "Переместить",
         rsMoveAreaLabel: "Переместить поле текста. Можно использовать клавиши со стрелками.",
         rsResizeLeft: "Левая граница поля текста",
@@ -1345,6 +1386,15 @@ label:has(> input[type="file"]:focus-visible) {
         rsCornerBottomRight: "Нижний правый угол поля текста",
         navHelp: "Как пользоваться",
         helpFirstCheck: "Первая проверка чтения",
+        helpJumpNav: "Разделы инструкции",
+        helpControlsScreenBody: "Нажмите «На весь экран», чтобы убрать рамки браузера. Для выхода нажмите «Свернуть» или Esc. Значок «?» внизу открывает краткую подсказку прямо во время проверки.",
+        helpControlsScreenTitle: "Полный экран и быстрая подсказка",
+        helpControlsMoveBody: "Потяните за край или угол, чтобы изменить размер поля. Ручка «Переместить» сдвигает поле целиком. Если текст ушёл из вида, нажмите «Вернуть текст»: поле вернётся к исходному размеру и положению. Таймер и отметки сохранятся.",
+        helpControlsMoveTitle: "Размер и положение текста",
+        helpControlsTextBody: "Слева под текстом находятся значки шрифта, межстрочного интервала и расстояния между абзацами. Нажмите нужный значок. Размер шрифта меняется кнопками «−» и «+», а интервалы можно выбрать из списка.",
+        helpControlsTextTitle: "Шрифт и оформление текста",
+        helpControlsTitle: "Настройки экрана чтения",
+        helpIntro: "Инструкция для учителя по проверке чтения, настройке экрана и переносу данных в другой браузер.",
         helpStep1Title: "Создайте класс",
         helpStep1Body: "В разделе «Мои классы» нажмите «Добавить класс». Укажите название, например 2 «А», выберите номер класса с 1-го по 4-й и нажмите «Сохранить».",
         helpStep2Title: "Добавьте ученика",
@@ -1352,15 +1402,15 @@ label:has(> input[type="file"]:focus-visible) {
         helpStep3Title: "Подготовьте текст",
         helpStep3Body: "В «Моей библиотеке» нажмите «Добавить образец текста» или «Добавить текст». Для своего текста укажите название, вставьте текст или загрузите файл TXT или DOCX, затем нажмите «Сохранить текст».",
         helpStep4Title: "Запустите таймер",
-        helpStep4Body: "В разделе «Начать проверку» выберите класс, ученика, четверть и текст из библиотеки. Выберите обратный отсчёт на 1 или 2 минуты либо секундомер без ограничения. Откройте экран проверки и нажмите «Начать чтение». При необходимости используйте «Пауза» и «Продолжить». Когда ученик закончит, нажмите «Завершить». Обратный отсчёт остановится сам, если время истечёт раньше.",
+        helpStep4Body: "В разделе «Начать проверку» выберите класс, ученика, четверть и текст. Выберите обратный отсчёт на 1 или 2 минуты либо секундомер без ограничения. Откройте экран проверки и нажмите «Начать чтение» внизу. Если нужна пауза, используйте «Пауза» и «Продолжить». Когда ученик закончит, нажмите «Завершить». Если обратный отсчёт закончится раньше, появится окно «Время вышло!» и прозвучит сигнал, если браузер разрешает звук.",
         helpStep5Title: "Отметьте прочитанное",
         helpStep5Body: "Нажмите на последнее слово, которое прочитал ученик. Слова до него включительно попадут в подсчёт. Если нужно фиксировать ошибки, включите «Учитывать ошибки» и изменяйте счётчик кнопками «+» и «−».",
         helpStep6Title: "Сохраните и посмотрите результат",
-        helpStep6Body: "Нажмите «Показать итог», проверьте данные и нажмите «Сохранить результат». Откройте «Результаты и мониторинг», чтобы посмотреть сохранённые проверки, отфильтровать их по классу и четверти и сравнить динамику.",
+        helpStep6Body: "Нажмите «Показать итог» и проверьте данные. Чтобы добавить проверку в историю, нажмите «Сохранить результат». В разделе «Результаты и мониторинг» можно выбрать класс и четверть и сравнить динамику.",
         helpBackupDownloadTitle: "Как скачать копию",
         helpBackupDownloadBody: "Внизу бокового меню в блоке «Резервная копия» нажмите «Скачать». Сохраните файл .json с классами, учениками, текстами, результатами и настройками.",
         helpBackupRestoreTitle: "Как восстановить данные",
-        helpBackupRestoreBody: "Откройте сайт в нужном браузере и нажмите «Загрузить» в блоке «Резервная копия». Выберите сохранённый файл .json и нажмите «Заменить данные». Восстановление заменяет текущие данные этого браузера, поэтому при необходимости сначала скачайте их копию.",
+        helpBackupRestoreBody: "Откройте сайт в нужном браузере. В блоке «Резервная копия» нажмите «Загрузить» и выберите файл .json. Чтобы восстановить копию, нажмите «Заменить данные» в окне подтверждения. Восстановление заменяет текущие данные этого браузера, поэтому при необходимости сначала скачайте их копию.",
         helpBackupLocalTitle: "Почему в другом браузере пусто",
         helpBackupLocalBody: "Записи хранятся локально и привязаны к адресу сайта и профилю браузера. Чтобы перенести их в другой браузер, профиль или на другое устройство, скачайте копию там, где есть данные, и загрузите её в новом месте.",
         storageConflict: 'Данные изменились в другой вкладке. Обновите страницу перед сохранением.',
@@ -1807,10 +1857,14 @@ label:has(> input[type="file"]:focus-visible) {
         rsFontIncrease: "Қаріп өлшемін үлкейту",
         rsErrorDecrease: "Қателер санын азайту",
         rsErrorIncrease: "Қателер санын көбейту",
-        rsHelpStart: "Мәтіннің астындағы «Оқуды бастау» түймесін басыңыз. Қажет болса, «Кідірту» түймесін басыңыз.",
-        rsHelpResize: "Мәтін аймағының өлшемін өзгерту үшін шетін немесе бұрышын сүйреңіз. «Жылжыту» тұтқасы бүкіл аймақты жылжытады. Бастапқы орнына қайтару үшін «Мәтін аймағын орнына қайтару» түймесін басыңыз. Мәтін астындағы түймелер қаріпті, жол аралығын және азат жол аралығын реттейді.",
-        rsHelpResult: "Оқу аяқталғанда оқылған соңғы сөзді белгілеңіз де, «Нәтижені көрсету» түймесін басыңыз.",
+        rsHelpStart: "Төмендегі «Оқуды бастау» түймесін, ал оқушы оқып болғанда «Аяқтау» түймесін басыңыз. Уақыт ертерек бітсе, «Түсінікті» түймесін басыңыз.",
+        rsHelpResize: "Өлшемін өзгерту үшін мәтін аймағының шетін не бұрышын, ал орнын өзгерту үшін «Жылжыту» тұтқасын сүйреңіз. «Мәтінді қайтару» бастапқы өлшем мен орынды қайтарады.",
+        rsHelpErrors: "Оқылған соңғы сөзді белгілеңіз. Қажет болса, «Қателерді есептеу» параметрін қосып, қате санын «−» және «+» түймелерімен көрсетіңіз.",
+        rsHelpResult: "«Нәтижені көрсету», содан кейін «Нәтижені сақтау» түймесін басыңыз.",
         rsResetArea: "Мәтін аймағын орнына қайтару",
+        rsCompactReset: "Мәтінді қайтару",
+        rsCompactFullscreen: "Толық экран",
+        rsCompactExitFullscreen: "Кішірейту",
         rsMoveArea: "Жылжыту",
         rsMoveAreaLabel: "Мәтін аймағын жылжыту. Пернетақтадағы көрсеткі пернелерін қолдануға болады.",
         rsResizeLeft: "Мәтін аймағының сол жақ шеті",
@@ -1823,6 +1877,15 @@ label:has(> input[type="file"]:focus-visible) {
         rsCornerBottomRight: "Мәтін аймағының төменгі оң жақ бұрышы",
         navHelp: "Пайдалану нұсқаулығы",
         helpFirstCheck: "Оқуды алғаш рет тексеру",
+        helpJumpNav: "Нұсқаулық бөлімдері",
+        helpControlsScreenBody: "Браузер жиектерін жасыру үшін «Толық экран» түймесін басыңыз. Шығу үшін «Кішірейту» түймесін немесе Esc пернесін басыңыз. Төмендегі «?» белгішесі тексеру кезінде қысқаша нұсқаулықты ашады.",
+        helpControlsScreenTitle: "Толық экран және қысқаша нұсқаулық",
+        helpControlsMoveBody: "Өлшемін өзгерту үшін мәтін аймағының шетін не бұрышын сүйреңіз. «Жылжыту» тұтқасы бүкіл аймақты жылжытады. Мәтін көрінбей қалса, «Мәтінді қайтару» түймесі бастапқы орны мен өлшемін қайтарады. Таймер мен белгілер сақталады.",
+        helpControlsMoveTitle: "Мәтіннің өлшемі мен орны",
+        helpControlsTextBody: "Мәтіннің астында сол жақта қаріп, жол аралығы және абзац аралығының белгішелері бар. Қажетті белгішені басыңыз. Қаріп өлшемін «−» және «+» түймелерімен өзгертіңіз, ал аралықты тізімнен таңдаңыз.",
+        helpControlsTextTitle: "Қаріп пен мәтіннің көрінісі",
+        helpControlsTitle: "Оқу экранының баптаулары",
+        helpIntro: "Оқуды тексеруге, оқу экранын реттеуге және деректерді басқа браузерге көшіруге арналған мұғалім нұсқаулығы.",
         helpStep1Title: "Сынып құрыңыз",
         helpStep1Body: "«Менің сыныптарым» бөлімінде «Сынып қосу» түймесін басыңыз. Мысалы, 2 «А» деп атау беріңіз, 1 мен 4 аралығынан сынып деңгейін таңдап, «Сақтау» түймесін басыңыз.",
         helpStep2Title: "Оқушы қосыңыз",
@@ -1830,15 +1893,15 @@ label:has(> input[type="file"]:focus-visible) {
         helpStep3Title: "Мәтін дайындаңыз",
         helpStep3Body: "«Менің кітапханам» бөлімінде «Мәтін үлгісін қосу» немесе «Мәтін қосу» түймесін басыңыз. Өз мәтініңізді қосу үшін атауын көрсетіңіз, мәтінді қойыңыз немесе TXT не DOCX файлын жүктеңіз. Содан кейін «Мәтінді сақтау» түймесін басыңыз.",
         helpStep4Title: "Таймерді іске қосыңыз",
-        helpStep4Body: "«Тексеруді бастау» бөлімінде сыныпты, оқушыны, тоқсанды және кітапханадағы мәтінді таңдаңыз. Таймерді 1 немесе 2 минуттық кері санаққа не шектеусіз секундомерге қойыңыз. Тексеру экранын ашып, «Оқуды бастау» түймесін басыңыз. Қажет болса, «Кідірту» және «Жалғастыру» түймелерін қолданыңыз. Оқушы оқып болғанда «Аяқтау» түймесін басыңыз. Уақыт ертерек бітсе, кері санақ автоматты түрде тоқтайды.",
+        helpStep4Body: "«Тексеруді бастау» бөлімінде сыныпты, оқушыны, тоқсанды және мәтінді таңдаңыз. Таймерді 1 немесе 2 минуттық кері санаққа не шектеусіз секундомерге қойыңыз. Тексеру экранын ашып, төмендегі «Оқуды бастау» түймесін басыңыз. Қажет болса, «Кідірту» және «Жалғастыру» түймелерін қолданыңыз. Оқушы оқып болғанда «Аяқтау» түймесін басыңыз. Уақыт ертерек бітсе, «Уақыт аяқталды!» терезесі ашылады және браузер рұқсат етсе, дыбыс шығады.",
         helpStep5Title: "Оқылған сөздерді белгілеңіз",
         helpStep5Body: "Оқушы оқыған соңғы сөзді басыңыз. Сол сөзге дейінгі сөздер соңғы сөзбен бірге саналады. Қажет болса, «Қателерді есептеу» параметрін қосып, санын «+» және «−» түймелерімен өзгертіңіз.",
         helpStep6Title: "Нәтижені сақтап, қараңыз",
-        helpStep6Body: "«Нәтижені көрсету» түймесін басып, деректерді тексеріңіз де, «Нәтижені сақтау» түймесін басыңыз. Сақталған тексерулерді «Нәтижелер және мониторинг» бөлімінде сынып пен тоқсан бойынша сүзгілеп, уақыт өте қалай өзгергенін салыстыра аласыз.",
+        helpStep6Body: "«Нәтижені көрсету» түймесін басып, деректерді тексеріңіз. Тексеруді тарихқа қосу үшін «Нәтижені сақтау» түймесін басыңыз. «Нәтижелер және мониторинг» бөлімінде сынып пен тоқсанды таңдап, нәтижелердің уақыт өте қалай өзгергенін салыстыруға болады.",
         helpBackupDownloadTitle: "Көшірмені жүктеп алу",
         helpBackupDownloadBody: "Бүйірдегі мәзірдің төменгі жағындағы «Сақтық көшірме» блогынан «Жүктеп алу» түймесін басыңыз. Сыныптар, оқушылар, мәтіндер, нәтижелер мен баптаулар бар .json файлын сақтаңыз.",
         helpBackupRestoreTitle: "Деректерді қалпына келтіру",
-        helpBackupRestoreBody: "Сайтты қажетті браузерде ашып, «Сақтық көшірме» блогындағы «Жүктеу» түймесін басыңыз. Сақталған .json файлын таңдап, «Деректерді алмастыру» түймесін басыңыз. Қалпына келтіру осы браузердегі деректерді алмастырады, сондықтан қажет болса, алдымен сол деректердің көшірмесін жүктеп алыңыз.",
+        helpBackupRestoreBody: "Сайтты қажетті браузерде ашыңыз. «Сақтық көшірме» блогындағы «Жүктеу» түймесін басып, .json файлын таңдаңыз. Көшірмені қалпына келтіру үшін растау терезесіндегі «Деректерді алмастыру» түймесін басыңыз. Қалпына келтіру осы браузердегі деректерді алмастырады, сондықтан қажет болса, алдымен олардың көшірмесін жүктеп алыңыз.",
         helpBackupLocalTitle: "Неліктен басқа браузерде дерек жоқ",
         helpBackupLocalBody: "Жазбалар жергілікті түрде сақталып, сайттың мекенжайына және браузер профиліне байланысты болады. Оларды басқа браузерге, профильге немесе құрылғыға көшіру үшін деректер бар жерден сақтық көшірмені жүктеп алып, жаңа жерде қалпына келтіріңіз.",
         storageConflict: 'Деректер басқа қойындыда өзгертілді. Сақтау алдында бетті жаңартыңыз.',
@@ -2285,10 +2348,14 @@ label:has(> input[type="file"]:focus-visible) {
         rsFontIncrease: "Increase font size",
         rsErrorDecrease: "Decrease the error count",
         rsErrorIncrease: "Increase the error count",
-        rsHelpStart: "Select Start Reading below the text. Select Pause if needed.",
-        rsHelpResize: "Drag an edge or corner to resize the text area. Drag the Move handle to move the whole area. Select Reset text area position to return it to its original location. Use the buttons below the text to adjust the font, line spacing and paragraph spacing.",
-        rsHelpResult: "When reading ends, select the last word read and choose Show Result.",
+        rsHelpStart: "Select Start Reading at the bottom, then Finish when the student stops. If the timer runs out first, select OK.",
+        rsHelpResize: "Drag an edge or corner to resize the text area, or drag the Move handle to reposition it. Reset text position restores its size and position.",
+        rsHelpErrors: "Select the last word read. If needed, turn on Track errors and set the count with − and +.",
+        rsHelpResult: "Select Show Result, then Save Result.",
         rsResetArea: "Reset text area position",
+        rsCompactReset: "Reset text position",
+        rsCompactFullscreen: "Full screen",
+        rsCompactExitFullscreen: "Exit full screen",
         rsMoveArea: "Move",
         rsMoveAreaLabel: "Move the text area. Use the arrow keys to move it.",
         rsResizeLeft: "Left edge of text area",
@@ -2301,6 +2368,15 @@ label:has(> input[type="file"]:focus-visible) {
         rsCornerBottomRight: "Bottom-right corner of text area",
         navHelp: "How to use",
         helpFirstCheck: "Your first reading check",
+        helpJumpNav: "Guide sections",
+        helpControlsScreenBody: "Select Full screen to hide the browser frame. Use Exit full screen or Esc to go back. The ? icon opens quick help without leaving the reading check.",
+        helpControlsScreenTitle: "Full screen and quick help",
+        helpControlsMoveBody: "Drag any edge or corner to resize the text area, or drag the Move handle to reposition it. If the text moves out of view, Reset text position restores the original size and position without clearing the timer or your marks.",
+        helpControlsMoveTitle: "Text size and position",
+        helpControlsTextBody: "Use the icons at the bottom left to open font size, line spacing, or paragraph spacing settings. Adjust the font with the − and + buttons, and choose spacing from the lists.",
+        helpControlsTextTitle: "Font and spacing",
+        helpControlsTitle: "Reading screen controls",
+        helpIntro: "A teacher’s guide to running a reading check, adjusting the reading screen, and moving records to another browser.",
         helpStep1Title: "Create a class",
         helpStep1Body: "In My Classes, select Add Class. Enter a name such as 2A, pick the grade from 1 to 4, and select Save.",
         helpStep2Title: "Add a student",
@@ -2308,15 +2384,15 @@ label:has(> input[type="file"]:focus-visible) {
         helpStep3Title: "Prepare a text",
         helpStep3Body: "In My Library, select Add sample text or Add Text. For your own text, enter a title, paste the text or upload a TXT or DOCX file, then select Save Text.",
         helpStep4Title: "Start the timer",
-        helpStep4Body: "In Start Check, select the class, student, quarter, and library text. Choose a one- or two-minute countdown or the stopwatch with no time limit. Open the reading screen and select Start Reading. Use Pause and Resume as needed. When the student stops reading, select Finish. The countdown stops automatically if time runs out first.",
+        helpStep4Body: "In Start Check, select the class, student, quarter, and text. Choose a one- or two-minute countdown or the stopwatch. Open the reading screen and select Start Reading at the bottom. Use Pause and Resume as needed. When the student stops reading, select Finish. If the countdown ends first, a Time is up! message appears and a sound plays if the browser allows it.",
         helpStep5Title: "Mark what the student read",
         helpStep5Body: "Select the last word the student read. The count includes all words up to and including that word. To record errors, turn on Track errors and adjust the count with the + and − buttons.",
         helpStep6Title: "Save and review the result",
-        helpStep6Body: "Select Show Result, review it, and select Save Result. Open Results & Monitoring to view saved checks, filter by class or quarter, and compare progress over time.",
+        helpStep6Body: "Select Show Result and review it. Select Save Result to add the check to the student’s history. In Results & Monitoring, filter by class or quarter and compare progress over time.",
         helpBackupDownloadTitle: "Download a backup",
         helpBackupDownloadBody: "Under Backup at the bottom of the sidebar, select Download. Keep the .json file with your classes, students, texts, results, and settings.",
         helpBackupRestoreTitle: "Restore your data",
-        helpBackupRestoreBody: "Open the site in the browser you want to use, select Restore under Backup, choose your saved .json file, and select Replace data. Restoring replaces the data currently in that browser, so download a backup there first if you need to keep it.",
+        helpBackupRestoreBody: "Open the site in the browser you want to use, select Restore under Backup, and choose your saved .json file. Select Replace data in the confirmation dialog to restore the copy. Restoring replaces the data currently in that browser, so download a backup there first if you need to keep it.",
         helpBackupLocalTitle: "Why another browser looks empty",
         helpBackupLocalBody: "Records are stored locally for this website address and browser profile. To move them to another browser, profile, or device, download a backup where the records are available and restore it in the new location.",
         storageConflict: 'Data changed in another tab. Reload this page before saving.',
@@ -5197,6 +5273,11 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
        13. РАЗДЕЛ 9: ЛИЧНЫЙ КАБИНЕТ УЧИТЕЛЯ
        ========================================================================== */
     function renderHelp(container) {
+      const sections = [
+        ['help-first-check', 'helpFirstCheck'],
+        ['help-controls', 'helpControlsTitle'],
+        ['help-backup', 'backupTitle']
+      ];
       const destinations = [
         ['classes', 'navClasses'],
         ['students', 'navStudents'],
@@ -5208,9 +5289,17 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
 
       container.innerHTML = `
         <div class="max-w-3xl mx-auto space-y-6 animate-fade-in">
-          <h1 class="font-serif-book text-2xl sm:text-3xl font-bold">${escapeHTML(t('navHelp'))}</h1>
+          <div>
+            <h1 class="font-serif-book text-2xl sm:text-3xl font-bold">${escapeHTML(t('navHelp'))}</h1>
+            <p class="text-sm mt-2 opacity-80">${escapeHTML(t('helpIntro'))}</p>
+          </div>
+          <nav class="flex flex-wrap gap-2" aria-label="${escapeHTML(t('helpJumpNav'))}">
+            ${sections.map(([id, title]) => `
+              <a href="#${id}" class="btn-secondary help-jump-link text-xs" data-help-jump="${id}">${escapeHTML(t(title))}</a>
+            `).join('')}
+          </nav>
           <section class="surface-card p-5 sm:p-6 space-y-4" aria-labelledby="help-first-check">
-            <h2 id="help-first-check" class="font-serif-book text-xl font-bold">${escapeHTML(t('helpFirstCheck'))}</h2>
+            <h2 id="help-first-check" tabindex="-1" class="help-jump-target font-serif-book text-xl font-bold">${escapeHTML(t('helpFirstCheck'))}</h2>
             <ol role="list" class="space-y-5">
               ${destinations.map((destination, index) => {
                 const step = index + 1;
@@ -5228,8 +5317,18 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
             </ol>
           </section>
 
+          <section class="surface-card p-5 sm:p-6 space-y-4" aria-labelledby="help-controls">
+            <h2 id="help-controls" tabindex="-1" class="help-jump-target font-serif-book text-xl font-bold">${escapeHTML(t('helpControlsTitle'))}</h2>
+            ${['Text', 'Move', 'Screen'].map(topic => `
+              <div>
+                <h3 class="font-bold">${escapeHTML(t(`helpControls${topic}Title`))}</h3>
+                <p class="text-sm mt-1">${escapeHTML(t(`helpControls${topic}Body`))}</p>
+              </div>
+            `).join('')}
+          </section>
+
           <section class="surface-card p-5 sm:p-6 space-y-4" aria-labelledby="help-backup">
-            <h2 id="help-backup" class="font-serif-book text-xl font-bold">${escapeHTML(t('backupTitle'))}</h2>
+            <h2 id="help-backup" tabindex="-1" class="help-jump-target font-serif-book text-xl font-bold">${escapeHTML(t('backupTitle'))}</h2>
             ${['Download', 'Restore', 'Local'].map(topic => `
               <div>
                 <h3 class="font-bold">${escapeHTML(t(`helpBackup${topic}Title`))}</h3>
@@ -5239,6 +5338,15 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
           </section>
         </div>
       `;
+      container.querySelectorAll('[data-help-jump]').forEach(link => {
+        link.addEventListener('click', event => {
+          const heading = document.getElementById(link.dataset.helpJump);
+          if (!heading) return;
+          event.preventDefault();
+          heading.focus({ preventScroll: true });
+          heading.scrollIntoView({ block: 'start' });
+        });
+      });
       container.querySelectorAll('[data-help-view]').forEach(button => {
         button.addEventListener('click', () => {
           navigate(button.dataset.helpView);
@@ -5759,14 +5867,19 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       const key = active ? 'rsFullscreenExit' : 'rsFullscreen';
       const label = t(key);
       for (const button of document.querySelectorAll('#site-fullscreen, #rs-fullscreen')) {
-        const isIcon = button.id === 'rs-fullscreen';
-        if (!isIcon) {
+        const compactLabel = button.querySelector('.rs-compact-label');
+        if (compactLabel) {
+          const compactKey = active ? 'rsCompactExitFullscreen' : 'rsCompactFullscreen';
+          compactLabel.dataset.i18n = compactKey;
+          compactLabel.textContent = t(compactKey);
+          button.title = label.replace(/^⛶\s*/, '');
+          button.setAttribute('aria-label', compactLabel.textContent);
+        } else {
           button.dataset.i18n = key;
           button.textContent = label;
+          button.title = label;
+          button.setAttribute('aria-label', label);
         }
-        const accessibleLabel = isIcon ? label.replace(/^⛶\s*/, '') : label;
-        button.title = accessibleLabel;
-        button.setAttribute('aria-label', accessibleLabel);
         button.setAttribute('aria-pressed', String(active));
       }
     }
