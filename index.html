@@ -2,11 +2,12 @@
 <html lang="ru" data-theme="classic">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231E6B52%22%2F%3E%0A%3Cpath%20d%3D%22M16%2010c-3-2.2-6.2-2.7-10-1.7V22c3.8-1%207-.5%2010%201.7%203-2.2%206.2-2.7%2010-1.7V8.3c-3.8-1-7-.5-10%201.7Z%22%20fill%3D%22%23FFF7D6%22%20stroke%3D%22%23FDE68A%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M16%2010.4v12.1%22%20stroke%3D%22%231E6B52%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M22%209v6l-1.5-1-1.5%201V9.5%22%20fill%3D%22%23D97706%22%2F%3E%0A%3C%2Fsvg%3E" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google Fonts: Merriweather, Nunito и каллиграфические Marck Script / Caveat с полной поддержкой кириллицы -->
+  <!-- Google Fonts с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Marck+Script&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <title>Книжный драйв — Проверка техники чтения</title>
 
@@ -124,17 +125,58 @@ body.has-custom-bg::before {
   font-family: var(--font-serif);
 }
 
-/* Каллиграфический рукописный шрифт для авторской подписи */
-.font-calligraphy {
-  font-family: 'Marck Script', 'Caveat', cursive;
-  letter-spacing: 0.02em;
+#sidebar-brand-author,
+#dashboard-brand-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.05em 0.22em;
 }
 
-/* Верхняя защищённая авторская полоса */
+.brand-author-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Верхняя плашка с языком и полноэкранным режимом */
 .author-top-bar {
   background: linear-gradient(90deg, var(--banner-grad-1), var(--banner-grad-2));
   color: #FFFFFF;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-top-actions {
+  row-gap: 0.375rem;
+  justify-content: flex-end;
+}
+
+#site-fullscreen {
+  max-width: 100%;
+  min-height: 1.625rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+#site-fullscreen:focus-visible {
+  outline-color: #fff;
+}
+
+#site-fullscreen:hover,
+#site-fullscreen[aria-pressed="true"] {
+  background: #fff;
+  color: #0f172a;
 }
 
 .dashboard-banner {
@@ -248,10 +290,53 @@ body.has-custom-bg::before {
   background-color: var(--bg-sidebar);
   color: var(--text-sidebar);
   width: min(280px, 100%);
+  height: 100vh;
   height: 100dvh;
+  overflow: hidden;
   flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+#sidebar-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+#sidebar-backup {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 1024px) {
+  #author-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+  }
+
+  #app-shell {
+    min-height: calc(100vh - var(--site-top-bar-height, 39px));
+    min-height: calc(100dvh - var(--site-top-bar-height, 39px));
+  }
+
+  #sidebar {
+    top: var(--site-top-bar-height, 39px);
+    height: calc(100vh - var(--site-top-bar-height, 39px));
+    height: calc(100dvh - var(--site-top-bar-height, 39px));
+  }
+}
+
+@media (max-height: 360px) {
+  #sidebar {
+    padding-block: 0.625rem;
+  }
+
+  #sidebar-backup {
+    margin-block-start: 0.5rem;
+    padding-block-start: 0.5rem;
+  }
+}
+
 @media (max-width: 1023px) {
   .sidebar.-translate-x-full {
     visibility: hidden;
@@ -342,24 +427,6 @@ label:has(> input[type="file"]:focus-visible) {
   flex-shrink: 0;
 }
 
-#rs-header,
-#rs-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-#rs-header-student {
-  flex: 1 1 13rem;
-  min-width: 0;
-}
-
-#rs-header-student > button {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
 #rs-student-name,
 #rs-class-badge {
   max-width: 100%;
@@ -369,12 +436,6 @@ label:has(> input[type="file"]:focus-visible) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-#rs-tools {
-  position: relative;
-  z-index: 3;
-  padding-block: 0.375rem;
 }
 
 #rs-tool-buttons {
@@ -405,10 +466,10 @@ label:has(> input[type="file"]:focus-visible) {
 
 .rs-tool-panel {
   position: absolute;
-  inset-block-start: calc(100% + 0.25rem);
-  inset-inline-start: 1rem;
+  inset-block-end: calc(100% + 0.25rem);
+  inset-inline-start: var(--rs-tool-left, 0.75rem);
   width: max-content;
-  max-width: min(22rem, calc(100% - 2rem));
+  max-width: min(22rem, var(--rs-tool-width, calc(100% - 1.5rem)));
   max-height: min(16rem, 42dvh, var(--rs-tool-space, 100dvh));
   overflow: auto;
   overscroll-behavior: contain;
@@ -429,7 +490,7 @@ label:has(> input[type="file"]:focus-visible) {
 }
 
 #rs-hint {
-  width: min(21rem, calc(100% - 2rem));
+  width: 21rem;
   background: #fffbeb;
   color: #78350f;
 }
@@ -441,21 +502,6 @@ label:has(> input[type="file"]:focus-visible) {
 
 #rs-hint li + li {
   margin-block-start: 0.35rem;
-}
-
-@media (min-width: 640px) {
-  .rs-tool {
-    position: relative;
-  }
-
-  .rs-tool-panel {
-    inset-inline-start: 0;
-    max-width: 22rem;
-  }
-
-  #rs-hint {
-    width: 21rem;
-  }
 }
 
 #rs-text-stage {
@@ -607,27 +653,55 @@ label:has(> input[type="file"]:focus-visible) {
 }
 
 #rs-footer {
-  position: sticky;
-  bottom: 0;
+  position: relative;
   z-index: 2;
   padding: 0.5rem 0.75rem max(0.5rem, env(safe-area-inset-bottom));
 }
 
-#rs-footer-row,
+#rs-footer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+#rs-footer-left,
+#rs-footer-center,
+#rs-footer-right,
 #rs-footer-stats,
 #rs-footer-action {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  min-width: 0;
 }
 
-#rs-footer-row {
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
+#rs-footer-left,
+#rs-footer-right {
+  gap: 0.375rem;
+}
+
+#rs-footer-left > button {
+  white-space: nowrap;
+}
+
+#rs-footer-center {
+  gap: 0.375rem 0.85rem;
+  justify-content: center;
 }
 
 #rs-footer-stats {
   gap: 0.25rem 0.85rem;
+}
+
+@media (min-width: 1100px) {
+  #rs-footer-row {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+  }
+
+  #rs-footer-right {
+    justify-content: flex-end;
+  }
 }
 
 #rs-last-stat {
@@ -641,14 +715,58 @@ label:has(> input[type="file"]:focus-visible) {
 }
 
 #rs-footer-action {
-  justify-content: flex-end;
+  justify-content: center;
   gap: 0.4rem;
-  margin-inline-start: auto;
   max-width: 100%;
 }
 
 #rs-footer-action > button {
   min-height: 2.375rem;
+}
+
+#rs-footer-right > .rs-compact-icon {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #ddd9d2;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #292524;
+  cursor: pointer;
+}
+
+#rs-footer-right > .rs-compact-icon:hover,
+#rs-footer-right > .rs-compact-icon[aria-pressed="true"] {
+  background: #e7f3ee;
+  border-color: #76aa95;
+  color: #103a2d;
+}
+
+.rs-compact-icon .rs-contract-icon,
+.rs-compact-icon[aria-pressed="true"] .rs-expand-icon {
+  display: none;
+}
+
+.rs-compact-icon[aria-pressed="true"] .rs-contract-icon {
+  display: block;
+}
+
+#rs-footer-action > .rs-preview-result {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #a8c8b9;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #13523e;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+#rs-footer-action > .rs-preview-result:hover {
+  background: #edf7f2;
 }
 
 #rs-timer-display {
@@ -676,26 +794,9 @@ label:has(> input[type="file"]:focus-visible) {
 }
 
 @media (max-width: 639px) {
-  #rs-header-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
-
-  #rs-header-actions > button {
-    min-height: 2.25rem;
-    padding: 0.4rem 0.45rem;
-    font-size: 0.8rem;
-    line-height: 1.2;
-  }
-
-  #rs-footer-action {
-    justify-content: flex-start;
-    margin-inline-start: 0;
-  }
-
   #rs-footer-action > button {
-    padding: 0.5rem 0.75rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.65rem;
     font-size: 0.8125rem;
     line-height: 1.25;
   }
@@ -704,25 +805,6 @@ label:has(> input[type="file"]:focus-visible) {
     min-width: 4.25rem;
     padding-inline: 0.5rem;
     font-size: 1.125rem;
-  }
-}
-
-@media (min-width: 480px) and (max-width: 639px) and (max-height: 420px) {
-  #rs-header-student {
-    flex-basis: 10rem;
-  }
-
-  #rs-header-actions {
-    width: 58%;
-  }
-
-  #rs-tools {
-    padding-inline: 0.5rem;
-    column-gap: 0.375rem;
-  }
-
-  #rs-tool-buttons {
-    gap: 0.25rem;
   }
 }
 
@@ -859,29 +941,15 @@ label:has(> input[type="file"]:focus-visible) {
     </div>
   </div>
 
-  <!-- НЕУДАЛЯЕМАЯ ВЕРХНЯЯ АВТОРСКАЯ ПОЛОСА (TOP BAR) -->
+  <!-- Верхняя плашка -->
   <div id="author-top-bar" class="author-top-bar px-3 sm:px-6 py-1.5 shadow-sm no-print">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-center">
-      <span id="top-author-label" class="text-[11px] sm:text-xs font-bold tracking-wide opacity-90 uppercase">Автор и разработчик платформы:</span>
-      <span class="inline-flex items-center gap-2">
-        <span class="font-calligraphy text-xl sm:text-2xl leading-none text-amber-100 drop-shadow-sm">Альжанова Асем Ниязбековна</span>
-        <!-- Изящная SVG-иконка открытой книги и стопки книг с закладкой -->
-        <svg class="w-8 h-6 inline-block flex-shrink-0" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Нижняя книга в стопке -->
-          <rect x="2" y="18" width="22" height="5" rx="1.5" fill="#FDE68A" fill-opacity="0.92" />
-          <path d="M5 20.5H21" stroke="#92400E" stroke-width="1" stroke-linecap="round" opacity="0.65" />
-          <!-- Верхняя открытая книга -->
-          <path d="M18 16.5C15.2 14.8 11.4 14.5 7.5 15.3V6.2C11.4 5.4 15.2 5.8 18 7.5C20.8 5.8 24.6 5.4 28.5 6.2V15.3C24.6 14.5 20.8 14.8 18 16.5Z" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3" stroke-linejoin="round" />
-          <path d="M18 7.5V16.5" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" />
-          <!-- Аккуратная закладка -->
-          <path d="M23 5.8V11.2L24.5 10L26 11.2V6" fill="#F59E0B" />
-        </svg>
-      </span>
-      <div class="inline-flex items-center gap-1 ml-2 bg-white/15 rounded-lg p-0.5" role="group" aria-label="Language">
+    <div class="site-top-actions flex flex-wrap items-center gap-x-2.5 text-center">
+      <div class="inline-flex items-center gap-1 bg-white/15 rounded-lg p-0.5" role="group" aria-label="Language">
         <button type="button" onclick="setLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold transition cursor-pointer">РУС</button>
         <button type="button" onclick="setLanguage('kk')" data-lang-btn="kk" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold transition cursor-pointer">ҚАЗ</button>
         <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold transition cursor-pointer">ENG</button>
       </div>
+      <button id="site-fullscreen" type="button" onclick="toggleSiteFullscreen()" aria-pressed="false" data-i18n="rsFullscreen">⛶ На весь экран</button>
     </div>
   </div>
 
@@ -891,8 +959,8 @@ label:has(> input[type="file"]:focus-visible) {
     <div id="sidebar-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
 
     <!-- БОКОВАЯ ПАНЕЛЬ НАВИГАЦИИ -->
-    <aside id="sidebar" class="sidebar fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col justify-between p-4 overflow-y-auto -translate-x-full lg:translate-x-0">
-      <div>
+    <aside id="sidebar" class="sidebar fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col p-4 -translate-x-full lg:translate-x-0">
+      <div id="sidebar-main">
         <!-- Логотип и название -->
         <div class="flex items-center justify-between gap-2 pb-4 mb-3 border-b border-white/15">
           <div class="flex items-center gap-3 min-w-0">
@@ -903,7 +971,22 @@ label:has(> input[type="file"]:focus-visible) {
             </div>
             <div class="min-w-0">
               <div id="sidebar-brand-title" class="font-serif-book font-bold text-base leading-tight truncate text-white">КНИЖНЫЙ ДРАЙВ</div>
-              <div id="sidebar-brand-slogan" class="text-xs opacity-75 truncate">Читай. Развивайся. Достигай!</div>
+              <div id="sidebar-brand-author" class="text-xs opacity-90">
+                <span data-i18n="brandAuthor">Автор</span>
+                <span class="brand-author-signature">
+                  <span>Альжанова А.Н.</span>
+                  <svg class="w-6 h-4 inline-block flex-shrink-0" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Нижняя книга в стопке -->
+                    <rect x="2" y="18" width="22" height="5" rx="1.5" fill="#FDE68A" fill-opacity="0.92" />
+                    <path d="M5 20.5H21" stroke="#92400E" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+                    <!-- Верхняя открытая книга -->
+                    <path d="M18 16.5C15.2 14.8 11.4 14.5 7.5 15.3V6.2C11.4 5.4 15.2 5.8 18 7.5C20.8 5.8 24.6 5.4 28.5 6.2V15.3C24.6 14.5 20.8 14.8 18 16.5Z" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3" stroke-linejoin="round" />
+                    <path d="M18 7.5V16.5" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" />
+                    <!-- Аккуратная закладка -->
+                    <path d="M23 5.8V11.2L24.5 10L26 11.2V6" fill="#F59E0B" />
+                  </svg>
+                </span>
+              </div>
             </div>
           </div>
           <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-white" aria-label="Закрыть меню">✕</button>
@@ -954,7 +1037,7 @@ label:has(> input[type="file"]:focus-visible) {
       </div>
 
       <!-- Блок резервной копии -->
-      <div class="pt-4 mt-4 border-t border-white/15">
+      <div id="sidebar-backup" class="pt-4 mt-4 border-t border-white/15">
         <div class="text-[11px] uppercase tracking-wider font-bold opacity-65 mb-2 px-1" data-i18n="backupTitle">Резервная копия</div>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="exportBackupJSON()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
@@ -986,21 +1069,6 @@ label:has(> input[type="file"]:focus-visible) {
         <!-- Контент рендерится через JS -->
       </main>
 
-      <!-- ЗАЩИЩЁННЫЙ ПОДВАЛ С АВТОРСКОЙ ПОДПИСЬЮ -->
-      <footer class="mt-auto px-4 py-4 border-t text-center text-xs sm:text-sm no-print" style="border-color: var(--border-color); background: var(--bg-surface-soft);">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1 opacity-85">
-          <span class="font-bold" data-i18n="footerAuthorPrefix">Авторская платформа «КНИЖНЫЙ ДРАЙВ» •</span>
-          <span class="inline-flex items-center gap-1.5">
-            <span class="font-calligraphy text-xl sm:text-2xl leading-none" style="color: var(--accent);">Альжанова Асем Ниязбековна</span>
-            <svg class="w-7 h-5 inline-block flex-shrink-0" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="3" y="18" width="20" height="4.8" rx="1.4" fill="currentColor" opacity="0.22" />
-              <path d="M18 16.2C15.2 14.6 11.5 14.3 7.8 15V6.3C11.5 5.6 15.2 6 18 7.6C20.8 6 24.5 5.6 28.2 6.3V15C24.5 14.3 20.8 14.6 18 16.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-              <path d="M18 7.6V16.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-              <path d="M22.8 6V11L24.2 9.9L25.6 11V6.1" fill="#D97706" />
-            </svg>
-          </span>
-        </div>
-      </footer>
     </div>
   </div>
 
@@ -1011,90 +1079,12 @@ label:has(> input[type="file"]:focus-visible) {
     <!-- Верхняя компактная панель -->
     <div id="rs-header" class="px-4 sm:px-6 py-2.5 bg-white border-b border-stone-200 shadow-sm">
       <div id="rs-header-student" class="flex items-center gap-3">
-        <button onclick="closeReadingScreen()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm cursor-pointer" data-i18n="rsExit">← Выйти</button>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <span id="rs-student-name" class="font-extrabold text-base sm:text-lg text-stone-900 truncate"></span>
             <span id="rs-class-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"></span>
           </div>
           <div id="rs-text-meta" class="text-xs text-stone-500 truncate"></div>
-        </div>
-      </div>
-
-      <div id="rs-header-actions">
-        <button id="rs-reset-bounds" type="button" onclick="resetReadingBounds()" class="btn-secondary text-sm" data-i18n="rsResetArea">Вернуть расположение поля текста</button>
-        <button id="rs-fullscreen" type="button" onclick="toggleReadingFullscreen()" class="btn-secondary text-sm" aria-pressed="false" data-i18n="rsFullscreen">⛶ На весь экран</button>
-      </div>
-    </div>
-
-    <!-- Настройки чтения открываются поверх текста -->
-    <div id="rs-tools" class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 bg-stone-50 border-b border-stone-200 text-xs sm:text-sm">
-      <div id="rs-tool-buttons">
-        <div class="rs-tool">
-          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-font-panel" aria-label="Шрифт" title="Шрифт" data-i18n-label="rsToolFont" data-i18n-title="rsToolFont">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 8.5 5 14 19M5 14h7M16 19l2.5-7 2.5 7M17 17h3"/></svg>
-          </button>
-          <div id="rs-font-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
-            <span class="text-stone-500 font-semibold" data-i18n="rsFont">Шрифт:</span>
-            <button type="button" onclick="adjustReadingFont(-2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer" aria-label="Уменьшить шрифт" data-i18n-label="rsFontDecrease">A−</button>
-            <span id="rs-font-size-label" aria-live="polite" class="font-bold w-11 text-center">26px</span>
-            <button type="button" onclick="adjustReadingFont(2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer" aria-label="Увеличить шрифт" data-i18n-label="rsFontIncrease">A+</button>
-          </div>
-        </div>
-
-        <div class="rs-tool">
-          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-line-panel" aria-label="Межстрочный интервал" title="Межстрочный интервал" data-i18n-label="rsToolLine" data-i18n-title="rsToolLine">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4v16M3 7l3-3 3 3M3 17l3 3 3-3M13 6h8M13 12h8M13 18h8"/></svg>
-          </button>
-          <div id="rs-line-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
-            <label for="rs-line-height" class="text-stone-500 font-semibold" data-i18n="rsLineHeight">Интервал:</label>
-            <select id="rs-line-height" onchange="applyReadingTypography()" class="bg-transparent font-bold cursor-pointer">
-              <option value="1.5" data-i18n="rsLhCompact">Компактный</option>
-              <option value="1.85" selected data-i18n="rsLhNormal">Обычный</option>
-              <option value="2.25" data-i18n="rsLhWide">Широкий</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="rs-tool">
-          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-para-panel" aria-label="Абзацы" title="Абзацы" data-i18n-label="rsToolParagraphs" data-i18n-title="rsToolParagraphs">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5h-7a4 4 0 0 0 0 8h1M14 5v14M18 5v14M4 17h5M4 20h5"/></svg>
-          </button>
-          <div id="rs-para-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
-            <label for="rs-para-spacing" class="text-stone-500 font-semibold" data-i18n="rsParagraphs">Абзацы:</label>
-            <select id="rs-para-spacing" onchange="applyReadingTypography()" class="bg-transparent font-bold cursor-pointer">
-              <option value="0.8em" data-i18n="rsParaSmall">Малый</option>
-              <option value="1.35em" selected data-i18n="rsParaMedium">Средний</option>
-              <option value="2em" data-i18n="rsParaLarge">Большой</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="rs-tool">
-          <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-hint" aria-label="Как пользоваться" title="Как пользоваться" data-i18n-label="rsToolHelp" data-i18n-title="rsToolHelp">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 1.8-2.9 2-2.9 4M12 17h.01"/></svg>
-          </button>
-          <div id="rs-hint" class="rs-tool-panel" hidden tabindex="0" role="region" aria-label="Как пользоваться" data-i18n-label="rsToolHelp">
-            <ol>
-              <li data-i18n="rsHelpStart">Нажмите «Начать чтение» внизу. При необходимости поставьте таймер на паузу.</li>
-              <li data-i18n="rsHelpResize">Потяните за край или угол, чтобы изменить размер. Чтобы сдвинуть весь блок, потяните за ручку «Переместить». Если поле ушло за границы, нажмите «Вернуть расположение поля текста». Шрифт, интервал и абзацы настраиваются кнопками сверху.</li>
-              <li data-i18n="rsHelpResult">После окончания отметьте последнее прочитанное слово и нажмите «Показать итог».</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <!-- Необязательный учёт ошибок (ВЫКЛ по умолчанию) -->
-        <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-stone-200">
-          <label class="flex items-center gap-1.5 cursor-pointer font-bold text-stone-700">
-            <input type="checkbox" id="rs-errors-toggle" onchange="toggleErrorTracking()" class="w-4 h-4 accent-rose-600 cursor-pointer" />
-            <span data-i18n="rsTrackErrors">Учитывать ошибки</span>
-          </label>
-          <div id="rs-errors-controls" class="hidden items-center gap-1.5 pl-2 border-l border-stone-200">
-            <button type="button" onclick="changeManualErrors(-1)" aria-label="Уменьшить число ошибок" data-i18n-label="rsErrorDecrease" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">−</button>
-            <span id="rs-errors-count" aria-live="polite" class="font-extrabold text-rose-600 min-w-[20px] text-center">0</span>
-            <button type="button" onclick="changeManualErrors(1)" aria-label="Увеличить число ошибок" data-i18n-label="rsErrorIncrease" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">+</button>
-          </div>
         </div>
       </div>
     </div>
@@ -1125,35 +1115,110 @@ label:has(> input[type="file"]:focus-visible) {
 
     <!-- Таймер, управление и статус -->
     <div id="rs-footer" class="bg-white border-t border-stone-200 shadow-lg">
-      <div id="rs-footer-row" class="max-w-6xl mx-auto">
-        <div id="rs-footer-stats" class="text-sm">
-          <div>
-            <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatRead">Прочитано</div>
-            <div class="text-lg font-black text-emerald-700"><span id="rs-stat-read">0</span> <span class="text-xs font-semibold text-stone-500" data-i18n="wordsUnit">слов</span></div>
-          </div>
-          <div>
-            <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatTotal">Всего в тексте</div>
-            <div class="text-lg font-black text-stone-800"><span id="rs-stat-total">0</span></div>
-          </div>
-          <div>
-            <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatDone">Выполнено</div>
-            <div class="text-lg font-black text-sky-700"><span id="rs-stat-percent">0</span>%</div>
-          </div>
-          <div id="rs-last-stat" class="hidden sm:block">
-            <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatLastWord">Последнее слово</div>
-            <div id="rs-stat-lastword" class="text-sm font-bold text-stone-700">—</div>
+      <div id="rs-footer-row">
+        <div id="rs-footer-left" class="text-xs sm:text-sm">
+          <button onclick="closeReadingScreen()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm cursor-pointer" data-i18n="rsExit">← Выйти</button>
+          <div id="rs-tool-buttons">
+            <div class="rs-tool">
+              <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-font-panel" aria-label="Шрифт" title="Шрифт" data-i18n-label="rsToolFont" data-i18n-title="rsToolFont">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 8.5 5 14 19M5 14h7M16 19l2.5-7 2.5 7M17 17h3"/></svg>
+              </button>
+              <div id="rs-font-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
+                <span class="text-stone-500 font-semibold" data-i18n="rsFont">Шрифт:</span>
+                <button type="button" onclick="adjustReadingFont(-2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer" aria-label="Уменьшить шрифт" data-i18n-label="rsFontDecrease">A−</button>
+                <span id="rs-font-size-label" aria-live="polite" class="font-bold w-11 text-center">26px</span>
+                <button type="button" onclick="adjustReadingFont(2)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer" aria-label="Увеличить шрифт" data-i18n-label="rsFontIncrease">A+</button>
+              </div>
+            </div>
+
+            <div class="rs-tool">
+              <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-line-panel" aria-label="Межстрочный интервал" title="Межстрочный интервал" data-i18n-label="rsToolLine" data-i18n-title="rsToolLine">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4v16M3 7l3-3 3 3M3 17l3 3 3-3M13 6h8M13 12h8M13 18h8"/></svg>
+              </button>
+              <div id="rs-line-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
+                <label for="rs-line-height" class="text-stone-500 font-semibold" data-i18n="rsLineHeight">Интервал:</label>
+                <select id="rs-line-height" onchange="applyReadingTypography()" class="bg-transparent font-bold cursor-pointer">
+                  <option value="1.5" data-i18n="rsLhCompact">Компактный</option>
+                  <option value="1.85" selected data-i18n="rsLhNormal">Обычный</option>
+                  <option value="2.25" data-i18n="rsLhWide">Широкий</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rs-tool">
+              <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-para-panel" aria-label="Абзацы" title="Абзацы" data-i18n-label="rsToolParagraphs" data-i18n-title="rsToolParagraphs">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5h-7a4 4 0 0 0 0 8h1M14 5v14M18 5v14M4 17h5M4 20h5"/></svg>
+              </button>
+              <div id="rs-para-panel" class="rs-tool-panel flex flex-wrap items-center gap-2" hidden>
+                <label for="rs-para-spacing" class="text-stone-500 font-semibold" data-i18n="rsParagraphs">Абзацы:</label>
+                <select id="rs-para-spacing" onchange="applyReadingTypography()" class="bg-transparent font-bold cursor-pointer">
+                  <option value="0.8em" data-i18n="rsParaSmall">Малый</option>
+                  <option value="1.35em" selected data-i18n="rsParaMedium">Средний</option>
+                  <option value="2em" data-i18n="rsParaLarge">Большой</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rs-tool">
+              <button type="button" class="rs-tool-toggle" aria-expanded="false" aria-controls="rs-hint" aria-label="Как пользоваться" title="Как пользоваться" data-i18n-label="rsToolHelp" data-i18n-title="rsToolHelp">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 1.8-2.9 2-2.9 4M12 17h.01"/></svg>
+              </button>
+              <div id="rs-hint" class="rs-tool-panel" hidden tabindex="0" role="region" aria-label="Как пользоваться" data-i18n-label="rsToolHelp">
+                <ol>
+                  <li data-i18n="rsHelpStart">Нажмите «Начать чтение» внизу. При необходимости поставьте таймер на паузу.</li>
+                  <li data-i18n="rsHelpResize">Потяните за край или угол, чтобы изменить размер. Чтобы сдвинуть весь блок, потяните за ручку «Переместить». Если поле ушло за границы, нажмите «Вернуть расположение поля текста». Шрифт, интервал и абзацы настраиваются кнопками снизу.</li>
+                  <li data-i18n="rsHelpResult">После окончания отметьте последнее прочитанное слово и нажмите «Показать итог».</li>
+                </ol>
+              </div>
+            </div>
           </div>
         </div>
-        <div id="rs-footer-action">
-          <div id="rs-timer-display" role="timer" aria-label="Таймер" data-i18n-label="rsTimerLabel" class="font-mono text-2xl sm:text-3xl font-black px-4 py-1.5 rounded-2xl bg-stone-900 text-white tracking-wider min-w-[110px] text-center">
-            00:00
+        <div id="rs-footer-center">
+          <div id="rs-footer-stats" class="text-sm">
+            <div>
+              <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatRead">Прочитано</div>
+              <div class="text-lg font-black text-emerald-700"><span id="rs-stat-read">0</span> <span class="text-xs font-semibold text-stone-500" data-i18n="wordsUnit">слов</span></div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatTotal">Всего в тексте</div>
+              <div class="text-lg font-black text-stone-800"><span id="rs-stat-total">0</span></div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatDone">Выполнено</div>
+              <div class="text-lg font-black text-sky-700"><span id="rs-stat-percent">0</span>%</div>
+            </div>
+            <div id="rs-last-stat" class="hidden sm:block">
+              <div class="text-[11px] uppercase font-bold text-stone-400" data-i18n="rsStatLastWord">Последнее слово</div>
+              <div id="rs-stat-lastword" class="text-sm font-bold text-stone-700">—</div>
+            </div>
           </div>
-          <button id="rs-btn-start" type="button" onclick="startReadingTimer()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsStart">▶ Начать чтение</button>
-          <button id="rs-btn-pause" type="button" onclick="pauseReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsPause">⏸ Пауза</button>
-          <button id="rs-btn-finish" type="button" onclick="finishReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsFinish">⏹ Завершить</button>
-          <button type="button" onclick="openResultSummaryModal()" class="btn-primary text-sm shadow-md">
-            <span data-i18n="rsShowResult">✨ Показать итог</span>
-          </button>
+          <div id="rs-footer-action">
+            <div id="rs-timer-display" role="timer" aria-label="Таймер" data-i18n-label="rsTimerLabel" class="font-mono text-2xl sm:text-3xl font-black px-4 py-1.5 rounded-2xl bg-stone-900 text-white tracking-wider min-w-[110px] text-center">
+              00:00
+            </div>
+            <button id="rs-btn-start" type="button" onclick="startReadingTimer()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsStart">▶ Начать чтение</button>
+            <button id="rs-btn-pause" type="button" onclick="pauseReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsPause">⏸ Пауза</button>
+            <button id="rs-btn-finish" type="button" onclick="finishReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsFinish">⏹ Завершить</button>
+            <button type="button" onclick="openResultSummaryModal()" class="rs-preview-result text-sm">
+              <span data-i18n="rsShowResult">Показать итог</span>
+            </button>
+          </div>
+        </div>
+        <div id="rs-footer-right" class="text-xs sm:text-sm">
+          <button id="rs-reset-bounds" type="button" onclick="resetReadingBounds()" class="rs-compact-icon" title="Вернуть расположение поля текста" aria-label="Вернуть расположение поля текста" data-i18n-title="rsResetArea" data-i18n-label="rsResetArea"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 1.8 7.6M4 5v5h5"/></svg></button>
+          <button id="rs-fullscreen" type="button" onclick="toggleSiteFullscreen()" class="rs-compact-icon" aria-pressed="false" title="На весь экран" aria-label="На весь экран"><svg class="rs-expand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="rs-contract-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5"/></svg></button>
+          <!-- Необязательный учёт ошибок (ВЫКЛ по умолчанию) -->
+          <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-stone-200">
+            <label class="flex items-center gap-1.5 cursor-pointer font-bold text-stone-700">
+              <input type="checkbox" id="rs-errors-toggle" onchange="toggleErrorTracking()" class="w-4 h-4 accent-rose-600 cursor-pointer" />
+              <span data-i18n="rsTrackErrors">Учитывать ошибки</span>
+            </label>
+            <div id="rs-errors-controls" class="hidden items-center gap-1.5 pl-2 border-l border-stone-200">
+              <button type="button" onclick="changeManualErrors(-1)" aria-label="Уменьшить число ошибок" data-i18n-label="rsErrorDecrease" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">−</button>
+              <span id="rs-errors-count" aria-live="polite" class="font-extrabold text-rose-600 min-w-[20px] text-center">0</span>
+              <button type="button" onclick="changeManualErrors(1)" aria-label="Увеличить число ошибок" data-i18n-label="rsErrorIncrease" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold cursor-pointer">+</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1248,6 +1313,7 @@ label:has(> input[type="file"]:focus-visible) {
        ========================================================================== */
     const I18N = {
       ru: {
+        brandAuthor: "Автор",
         rsFullscreen: "⛶ На весь экран",
         rsFullscreenExit: "Выйти из полноэкранного режима",
         rsFullscreenUnavailable: "Полноэкранный режим недоступен в этом браузере.",
@@ -1264,7 +1330,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsErrorDecrease: "Уменьшить число ошибок",
         rsErrorIncrease: "Увеличить число ошибок",
         rsHelpStart: "Нажмите «Начать чтение» под текстом. При необходимости нажмите «Пауза».",
-        rsHelpResize: "Перетащите край или угол поля, чтобы изменить его размер. Ручка «Переместить» сдвигает всё поле. Чтобы вернуть его на исходное место, нажмите «Вернуть расположение поля текста». Кнопки над текстом меняют шрифт, интервал и абзацы.",
+        rsHelpResize: "Перетащите край или угол поля, чтобы изменить его размер. Ручка «Переместить» сдвигает всё поле. Чтобы вернуть его на исходное место, нажмите «Вернуть расположение поля текста». Кнопки под текстом меняют шрифт, интервал и абзацы.",
         rsHelpResult: "Когда чтение закончится, отметьте последнее прочитанное слово и нажмите «Показать итог».",
         rsResetArea: "Вернуть расположение поля текста",
         rsMoveArea: "Переместить",
@@ -1306,7 +1372,6 @@ label:has(> input[type="file"]:focus-visible) {
         monSortLabel: 'Порядок сортировки',
         rsStartTimerWarn: 'Запустите таймер перед просмотром результата',
         rsEmptyTextWarn: 'Выберите текст, в котором есть слова',
-        topAuthorLabel: 'Автор и разработчик платформы:',
         confirmTitle: 'Подтверждение',
         cancel: 'Отмена',
         confirm: 'Подтвердить',
@@ -1324,9 +1389,7 @@ label:has(> input[type="file"]:focus-visible) {
         backupDownload: 'Скачать',
         backupUpload: 'Загрузить',
         mobileCheckBtn: '⏱️ Проверка',
-        footerAuthorPrefix: 'Авторская платформа «КНИЖНЫЙ ДРАЙВ» •',
         defaultTitle: 'КНИЖНЫЙ ДРАЙВ',
-        defaultSlogan: 'Читай. Развивайся. Достигай!',
         pageTitleSuffix: 'Проверка техники чтения',
         teacherFallback: 'Учитель',
         storageError: 'Недостаточно места в памяти браузера. Попробуйте уменьшить размер загружаемых изображений.',
@@ -1354,7 +1417,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatTotal: 'Всего в тексте',
         rsStatDone: 'Выполнено',
         rsStatLastWord: 'Последнее слово',
-        rsShowResult: '✨ Показать итог',
+        rsShowResult: 'Показать итог',
         rsSelectWordWarn: 'Нажмите на последнее прочитанное учеником слово в тексте',
         rsTextMeta: 'Текст: «{title}» ({count} слов) • {quarter} четверть',
 
@@ -1664,7 +1727,7 @@ label:has(> input[type="file"]:focus-visible) {
         tpManageClasses: 'Управление классами →',
         tpNoClasses: 'Классы пока не созданы.',
         tpClearTitle: '🗑️ Очистка данных браузера',
-        tpClearDesc: 'Удалит классы, учеников, библиотеку и историю проверок. Авторская подпись платформы останется неизменной.',
+        tpClearDesc: "Удалит классы, учеников, библиотеку и историю проверок.",
         tpClearBtn: 'Очистить все данные',
         tpClearConfirmTitle: 'Очистить все данные?',
         tpClearConfirmMsg: 'Все классы, ученики, тексты и результаты проверок будут удалены из этого браузера. Рекомендуем сначала скачать резервную копию.',
@@ -1685,10 +1748,8 @@ label:has(> input[type="file"]:focus-visible) {
         themeMinimalDesc: 'Чистый светлый фон, графит и сине-бирюзовый акцент',
         themeKidsName: 'Яркий детский стиль',
         themeKidsDesc: 'Небесно-голубой, солнечный и коралловый акценты',
-        desTextTitle: '2. Название, слоган и акцентный цвет',
+        desTextTitle: "Оформление сайта",
         desSiteTitle: 'Название сайта',
-        desSiteSlogan: 'Слоган',
-        desAuthorNote: '✨ Авторская подпись создателя платформы («Альжанова Асем Ниязбековна») закреплена постоянно и не изменяется при смене оформления.',
         desAccentLabel: 'Основной акцентный цвет',
         desCustomColorTitle: 'Свой цвет',
         desThemeColorBtn: 'Цвет темы',
@@ -1730,6 +1791,7 @@ label:has(> input[type="file"]:focus-visible) {
       },
 
       kk: {
+        brandAuthor: "Авторы",
         rsFullscreen: "⛶ Толық экран",
         rsFullscreenExit: "Толық экраннан шығу",
         rsFullscreenUnavailable: "Бұл браузерде толық экран режимі қолжетімсіз.",
@@ -1746,7 +1808,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsErrorDecrease: "Қателер санын азайту",
         rsErrorIncrease: "Қателер санын көбейту",
         rsHelpStart: "Мәтіннің астындағы «Оқуды бастау» түймесін басыңыз. Қажет болса, «Кідірту» түймесін басыңыз.",
-        rsHelpResize: "Мәтін аймағының өлшемін өзгерту үшін шетін немесе бұрышын сүйреңіз. «Жылжыту» тұтқасы бүкіл аймақты жылжытады. Бастапқы орнына қайтару үшін «Мәтін аймағын орнына қайтару» түймесін басыңыз. Мәтін үстіндегі түймелер қаріпті, жол аралығын және азат жол аралығын реттейді.",
+        rsHelpResize: "Мәтін аймағының өлшемін өзгерту үшін шетін немесе бұрышын сүйреңіз. «Жылжыту» тұтқасы бүкіл аймақты жылжытады. Бастапқы орнына қайтару үшін «Мәтін аймағын орнына қайтару» түймесін басыңыз. Мәтін астындағы түймелер қаріпті, жол аралығын және азат жол аралығын реттейді.",
         rsHelpResult: "Оқу аяқталғанда оқылған соңғы сөзді белгілеңіз де, «Нәтижені көрсету» түймесін басыңыз.",
         rsResetArea: "Мәтін аймағын орнына қайтару",
         rsMoveArea: "Жылжыту",
@@ -1788,7 +1850,6 @@ label:has(> input[type="file"]:focus-visible) {
         monSortLabel: 'Сұрыптау реті',
         rsStartTimerWarn: 'Нәтижені көру үшін алдымен таймерді іске қосыңыз',
         rsEmptyTextWarn: 'Сөздері бар мәтінді таңдаңыз',
-        topAuthorLabel: 'Платформа авторы және әзірлеушісі:',
         confirmTitle: 'Растау',
         cancel: 'Болдырмау',
         confirm: 'Растау',
@@ -1806,9 +1867,7 @@ label:has(> input[type="file"]:focus-visible) {
         backupDownload: 'Жүктеп алу',
         backupUpload: 'Жүктеу',
         mobileCheckBtn: '⏱️ Тексеру',
-        footerAuthorPrefix: '«КІТАП ДРАЙВЫ» авторлық платформасы •',
         defaultTitle: 'КІТАП ДРАЙВЫ',
-        defaultSlogan: 'Оқы. Дамы. Жетістікке жет!',
         pageTitleSuffix: 'Оқу техникасын тексеру',
         teacherFallback: 'Мұғалім',
         storageError: 'Браузер жадында орын жеткіліксіз. Жүктелетін суреттердің өлшемін кішірейтіп көріңіз.',
@@ -1836,7 +1895,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatTotal: 'Барлық сөз',
         rsStatDone: 'Орындалды',
         rsStatLastWord: 'Соңғы сөз',
-        rsShowResult: '✨ Нәтижені көрсету',
+        rsShowResult: 'Нәтижені көрсету',
         rsSelectWordWarn: 'Мәтіннен оқушы оқыған соңғы сөзді басыңыз',
         rsTextMeta: 'Мәтін: «{title}» ({count} сөз) • {quarter}-тоқсан',
 
@@ -2146,7 +2205,7 @@ label:has(> input[type="file"]:focus-visible) {
         tpManageClasses: 'Сыныптарды басқару →',
         tpNoClasses: 'Сыныптар әзірге құрылмаған.',
         tpClearTitle: '🗑️ Браузер деректерін тазалау',
-        tpClearDesc: 'Сыныптарды, оқушыларды, кітапхананы және тексеру тарихын өшіреді. Платформаның авторлық қолтаңбасы өзгеріссіз қалады.',
+        tpClearDesc: "Сыныптарды, оқушыларды, кітапхананы және тексеру тарихын өшіреді.",
         tpClearBtn: 'Барлық деректерді өшіру',
         tpClearConfirmTitle: 'Барлық деректерді өшіру?',
         tpClearConfirmMsg: 'Барлық сыныптар, оқушылар, мәтіндер және тексеру нәтижелері осы браузерден өшіріледі. Алдымен сақтық көшірмесін жүктеп алуды ұсынамыз.',
@@ -2167,10 +2226,8 @@ label:has(> input[type="file"]:focus-visible) {
         themeMinimalDesc: 'Таза ашық фон, графит және көк-көгілдір акцент',
         themeKidsName: 'Жарқын балалар стилі',
         themeKidsDesc: 'Аспан-көк, күн шуақты және маржан реңктер',
-        desTextTitle: '2. Атау, ұран және акцент түсі',
+        desTextTitle: "Сайттың безендірілуі",
         desSiteTitle: 'Сайт атауы',
-        desSiteSlogan: 'Ұран',
-        desAuthorNote: '✨ Платформа авторының қолтаңбасы («Альжанова Асем Ниязбековна») тұрақты бекітілген және дизайнды ауыстырғанда өзгермейді.',
         desAccentLabel: 'Негізгі акцент түсі',
         desCustomColorTitle: 'Өз түсіңіз',
         desThemeColorBtn: 'Тақырып түсі',
@@ -2212,6 +2269,7 @@ label:has(> input[type="file"]:focus-visible) {
       },
 
       en: {
+        brandAuthor: "Author",
         rsFullscreen: "⛶ Full screen",
         rsFullscreenExit: "Exit full screen",
         rsFullscreenUnavailable: "Full screen is unavailable in this browser.",
@@ -2228,7 +2286,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsErrorDecrease: "Decrease the error count",
         rsErrorIncrease: "Increase the error count",
         rsHelpStart: "Select Start Reading below the text. Select Pause if needed.",
-        rsHelpResize: "Drag an edge or corner to resize the text area. Drag the Move handle to move the whole area. Select Reset text area position to return it to its original location. Use the buttons above the text to adjust the font, line spacing and paragraph spacing.",
+        rsHelpResize: "Drag an edge or corner to resize the text area. Drag the Move handle to move the whole area. Select Reset text area position to return it to its original location. Use the buttons below the text to adjust the font, line spacing and paragraph spacing.",
         rsHelpResult: "When reading ends, select the last word read and choose Show Result.",
         rsResetArea: "Reset text area position",
         rsMoveArea: "Move",
@@ -2270,7 +2328,6 @@ label:has(> input[type="file"]:focus-visible) {
         monSortLabel: 'Sort order',
         rsStartTimerWarn: 'Start the timer before viewing the result',
         rsEmptyTextWarn: 'Select a text that contains words',
-        topAuthorLabel: 'Platform Author & Developer:',
         confirmTitle: 'Confirmation',
         cancel: 'Cancel',
         confirm: 'Confirm',
@@ -2288,9 +2345,7 @@ label:has(> input[type="file"]:focus-visible) {
         backupDownload: 'Download',
         backupUpload: 'Restore',
         mobileCheckBtn: '⏱️ Check',
-        footerAuthorPrefix: 'Author Platform «BOOK DRIVE» •',
         defaultTitle: 'BOOK DRIVE',
-        defaultSlogan: 'Read. Grow. Achieve!',
         pageTitleSuffix: 'Reading Fluency Assessment',
         teacherFallback: 'Teacher',
         storageError: 'Not enough browser storage space. Try reducing the size of uploaded images.',
@@ -2318,7 +2373,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatTotal: 'Total words',
         rsStatDone: 'Completed',
         rsStatLastWord: 'Last word',
-        rsShowResult: '✨ Show Result',
+        rsShowResult: 'Show Result',
         rsSelectWordWarn: 'Tap the last word read by the student in the text',
         rsTextMeta: 'Text: «{title}» ({count} words) • Quarter {quarter}',
 
@@ -2628,7 +2683,7 @@ label:has(> input[type="file"]:focus-visible) {
         tpManageClasses: 'Manage classes →',
         tpNoClasses: 'No classes created yet.',
         tpClearTitle: '🗑️ Clear Browser Data',
-        tpClearDesc: 'Removes all classes, students, library texts, and check history. The platform author signature remains intact.',
+        tpClearDesc: "Removes all classes, students, library texts, and check history.",
         tpClearBtn: 'Clear All Data',
         tpClearConfirmTitle: 'Clear all data?',
         tpClearConfirmMsg: 'All classes, students, texts, and check results will be deleted from this browser. We recommend downloading a backup first.',
@@ -2649,10 +2704,8 @@ label:has(> input[type="file"]:focus-visible) {
         themeMinimalDesc: 'Clean light canvas, slate and teal accents',
         themeKidsName: 'Bright Kids Style',
         themeKidsDesc: 'Sky blue, sunny yellow and coral accents',
-        desTextTitle: '2. Title, Slogan & Accent Color',
+        desTextTitle: "Site Appearance",
         desSiteTitle: 'Site Title',
-        desSiteSlogan: 'Slogan',
-        desAuthorNote: '✨ The platform author signature («Альжанова Асем Ниязбековна») is permanently fixed and does not change with themes.',
         desAccentLabel: 'Primary Accent Color',
         desCustomColorTitle: 'Custom color',
         desThemeColorBtn: 'Theme color',
@@ -2730,8 +2783,6 @@ label:has(> input[type="file"]:focus-visible) {
     function applyTranslations() {
       const lang = getLang();
       document.documentElement.lang = lang;
-      const topLabel = document.getElementById('top-author-label');
-      if (topLabel) topLabel.textContent = t('topAuthorLabel');
 
       document.querySelectorAll('[data-lang-btn]').forEach(btn => {
         const active = btn.dataset.langBtn === lang;
@@ -2751,6 +2802,7 @@ label:has(> input[type="file"]:focus-visible) {
       document.querySelectorAll('[data-i18n-title]').forEach(el => {
         el.title = t(el.dataset.i18nTitle);
       });
+      updateSiteFullscreenButtons();
     }
 
     /* ==========================================================================
@@ -3260,14 +3312,6 @@ label:has(> input[type="file"]:focus-visible) {
       return raw;
     }
 
-    function getDisplaySiteSlogan() {
-      const raw = pendingDesignText?.siteSlogan ?? state.design.siteSlogan;
-      if (!raw || raw === 'Читай. Развивайся. Достигай!' || raw === 'Оқы. Дамы. Жетістікке жет!' || raw === 'Read. Grow. Achieve!') {
-        return t('defaultSlogan');
-      }
-      return raw;
-    }
-
     function applyDesign() {
       const d = state.design;
       document.documentElement.setAttribute('data-theme', d.theme || 'classic');
@@ -3289,10 +3333,8 @@ label:has(> input[type="file"]:focus-visible) {
       }
 
       const title = getDisplaySiteTitle();
-      const slogan = getDisplaySiteSlogan();
       document.title = `${title} — ${t('pageTitleSuffix')}`;
       document.getElementById('sidebar-brand-title').textContent = title;
-      document.getElementById('sidebar-brand-slogan').textContent = slogan;
       document.getElementById('mobile-brand-title').textContent = title;
 
       const tBox = document.getElementById('sidebar-teacher-box');
@@ -3345,19 +3387,33 @@ label:has(> input[type="file"]:focus-visible) {
       if (!toolbar) return;
       const reader = document.getElementById('reading-screen');
       const footer = document.getElementById('rs-footer');
+      const header = document.getElementById('rs-header');
       const fitPanel = () => {
-        const panel = activeReadingTool?.panel;
-        if (!panel) return;
-        const available = Math.min(window.innerHeight, footer.getBoundingClientRect().top)
-          - panel.getBoundingClientRect().top - 8;
-        panel.style.setProperty('--rs-tool-space', Math.max(32, Math.floor(available)) + 'px');
+        if (!activeReadingTool) return;
+        const { button, panel } = activeReadingTool;
+        const footerRect = footer.getBoundingClientRect();
+        const lowerEdge = footerRect.top - 4;
+        const upperEdge = Math.max(0, header.getBoundingClientRect().bottom) + 8;
+        const available = Math.floor(lowerEdge - upperEdge);
+        if (available < 32) {
+          closeReadingTool();
+          return;
+        }
+        panel.style.setProperty('--rs-tool-space', available + 'px');
+
+        const readerRect = reader.getBoundingClientRect();
+        const left = readerRect.left + reader.clientLeft + 12;
+        const right = left + reader.clientWidth - 24;
+        panel.style.setProperty('--rs-tool-width', Math.max(0, right - left) + 'px');
+        const panelLeft = Math.max(left, Math.min(button.getBoundingClientRect().left, right - panel.offsetWidth));
+        panel.style.setProperty('--rs-tool-left', panelLeft - footerRect.left + 'px');
       };
 
       reader.addEventListener('scroll', fitPanel, { passive: true });
       window.addEventListener('resize', fitPanel);
       if (typeof ResizeObserver === 'function') {
         const observer = new ResizeObserver(fitPanel);
-        observer.observe(document.getElementById('rs-tools'));
+        observer.observe(header);
         observer.observe(footer);
       }
 
@@ -3374,6 +3430,8 @@ label:has(> input[type="file"]:focus-visible) {
         activeReadingTool = { button, panel };
         button.setAttribute('aria-expanded', 'true');
         panel.hidden = false;
+        const footerTop = footer.getBoundingClientRect().top;
+        if (footerTop < 112) reader.scrollTop -= 112 - footerTop;
         fitPanel();
       });
 
@@ -3388,6 +3446,12 @@ label:has(> input[type="file"]:focus-visible) {
       const active = overlayStack.at(-1)?.element;
       const menuOpen = document.getElementById('mobile-menu-btn').getAttribute('aria-expanded') === 'true';
       if (event.key === 'Escape') {
+        if (siteFullscreenPending) return;
+        if (isSiteFullscreen()) {
+          event.preventDefault();
+          toggleSiteFullscreen();
+          return;
+        }
         const closeActions = {
           'confirm-modal': () => document.getElementById('confirm-cancel-btn').click(),
           'form-modal': closeFormModal,
@@ -3546,7 +3610,22 @@ label:has(> input[type="file"]:focus-visible) {
                 <span>${t('dashBadge')}</span>
               </div>
               <h1 class="font-serif-book text-3xl sm:text-4xl font-bold leading-tight">${escapeHTML(getDisplaySiteTitle())}</h1>
-              <p class="text-base sm:text-lg opacity-90 mt-2 font-semibold">${escapeHTML(getDisplaySiteSlogan())}</p>
+              <p id="dashboard-brand-author" class="text-base sm:text-lg opacity-90 mt-2 font-semibold">
+                <span>${escapeHTML(t('brandAuthor'))}</span>
+                <span class="brand-author-signature">
+                  <span>Альжанова А.Н.</span>
+                  <svg class="w-8 h-6 inline-block flex-shrink-0" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Нижняя книга в стопке -->
+                    <rect x="2" y="18" width="22" height="5" rx="1.5" fill="#FDE68A" fill-opacity="0.92" />
+                    <path d="M5 20.5H21" stroke="#92400E" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+                    <!-- Верхняя открытая книга -->
+                    <path d="M18 16.5C15.2 14.8 11.4 14.5 7.5 15.3V6.2C11.4 5.4 15.2 5.8 18 7.5C20.8 5.8 24.6 5.4 28.5 6.2V15.3C24.6 14.5 20.8 14.8 18 16.5Z" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3" stroke-linejoin="round" />
+                    <path d="M18 7.5V16.5" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" />
+                    <!-- Аккуратная закладка -->
+                    <path d="M23 5.8V11.2L24.5 10L26 11.2V6" fill="#F59E0B" />
+                  </svg>
+                </span>
+              </p>
               <div class="flex flex-wrap gap-3 mt-6">
                 <button onclick="navigate('start-check')" class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-extrabold text-sm shadow-md hover:scale-[1.02] transition cursor-pointer">
                   ${t('dashBtnStart')}
@@ -5285,17 +5364,10 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
 
           <div class="surface-card p-6 space-y-4">
             <h3 class="font-bold text-base">${t('desTextTitle')}</h3>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="des-title" class="block text-sm font-bold mb-1">${t('desSiteTitle')}</label>
-                <input type="text" id="des-title" class="input-field" value="${escapeHTML(getDisplaySiteTitle())}" oninput="updateDesignTextLive()" />
-              </div>
-              <div>
-                <label for="des-slogan" class="block text-sm font-bold mb-1">${t('desSiteSlogan')}</label>
-                <input type="text" id="des-slogan" class="input-field" value="${escapeHTML(getDisplaySiteSlogan())}" oninput="updateDesignTextLive()" />
-              </div>
+            <div class="max-w-md">
+              <label for="des-title" class="block text-sm font-bold mb-1">${t('desSiteTitle')}</label>
+              <input type="text" id="des-title" class="input-field" value="${escapeHTML(getDisplaySiteTitle())}" oninput="updateDesignTextLive()" />
             </div>
-            <p class="text-xs opacity-70">${t('desAuthorNote')}</p>
             <div>
               <label class="block text-sm font-bold mb-2">${t('desAccentLabel')}</label>
               <div class="flex flex-wrap items-center gap-2.5">
@@ -5368,8 +5440,7 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
 
     function updateDesignTextLive() {
       pendingDesignText = {
-        siteTitle: document.getElementById('des-title').value,
-        siteSlogan: document.getElementById('des-slogan').value
+        siteTitle: document.getElementById('des-title').value
       };
       applyDesign();
       debouncedSaveDesign();
@@ -5675,67 +5746,59 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
     }
     window.addEventListener('blur', stopReadingGeometryDrag);
 
-    // Use the document as the fullscreen element so that the result and time-up dialogs
-    // stay visible and can receive focus over the reader.
-    let readingFullscreenOwner = null;
-    let readingFullscreenPending = false;
+    // Fullscreen belongs to the page. Both controls share the document root so
+    // navigation, the reader and its dialogs can remain in the same mode.
+    let siteFullscreenPending = false;
 
-    function isReadingFullscreen() {
-      return readingFullscreenOwner !== null &&
-        document.fullscreenElement === document.documentElement;
+    function isSiteFullscreen() {
+      return document.fullscreenElement === document.documentElement;
     }
 
-    function updateReadingFullscreenButton() {
-      const button = document.getElementById('rs-fullscreen');
-      const active = isReadingFullscreen() && readingFullscreenOwner === rsSession;
-      const label = active ? 'rsFullscreenExit' : 'rsFullscreen';
-      button.dataset.i18n = label;
-      button.textContent = t(label);
-      button.setAttribute('aria-pressed', String(active));
-    }
-
-    async function leaveReadingFullscreen() {
-      if (isReadingFullscreen()) await document.exitFullscreen();
-    }
-
-    async function toggleReadingFullscreen() {
-      if (!rsSession || readingFullscreenPending) return;
-      const session = rsSession;
-      readingFullscreenPending = true;
-      try {
-        if (isReadingFullscreen()) {
-          await leaveReadingFullscreen();
-        } else {
-          if (!document.fullscreenEnabled || document.fullscreenElement) {
-            showToast(t('rsFullscreenUnavailable'), 'warning');
-            return;
-          }
-          readingFullscreenOwner = session;
-          await document.documentElement.requestFullscreen();
-          if (rsSession !== session) await leaveReadingFullscreen();
+    function updateSiteFullscreenButtons() {
+      const active = isSiteFullscreen();
+      const key = active ? 'rsFullscreenExit' : 'rsFullscreen';
+      const label = t(key);
+      for (const button of document.querySelectorAll('#site-fullscreen, #rs-fullscreen')) {
+        const isIcon = button.id === 'rs-fullscreen';
+        if (!isIcon) {
+          button.dataset.i18n = key;
+          button.textContent = label;
         }
-      } catch {
-        if (!isReadingFullscreen()) readingFullscreenOwner = null;
-        if (rsSession === session) showToast(t('rsFullscreenUnavailable'), 'warning');
-      } finally {
-        readingFullscreenPending = false;
-        if (!document.fullscreenElement) readingFullscreenOwner = null;
-        updateReadingFullscreenButton();
+        const accessibleLabel = isIcon ? label.replace(/^⛶\s*/, '') : label;
+        button.title = accessibleLabel;
+        button.setAttribute('aria-label', accessibleLabel);
+        button.setAttribute('aria-pressed', String(active));
       }
     }
 
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && !readingFullscreenPending) readingFullscreenOwner = null;
-      updateReadingFullscreenButton();
-    });
-
-    function handleReadingEscape() {
-      if (closeReadingTool({ restoreFocus: true }) || readingFullscreenPending) return;
-      if (isReadingFullscreen()) {
-        toggleReadingFullscreen();
+    async function toggleSiteFullscreen() {
+      if (siteFullscreenPending) return;
+      const active = isSiteFullscreen();
+      if (!active && (!document.fullscreenEnabled || document.fullscreenElement)) {
+        showToast(t('rsFullscreenUnavailable'), 'warning');
         return;
       }
-      closeReadingScreen();
+
+      siteFullscreenPending = true;
+      try {
+        if (active) {
+          await document.exitFullscreen();
+        } else {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch {
+        // Native Escape can finish an exit while the API request is pending.
+        if (isSiteFullscreen() === active) showToast(t('rsFullscreenUnavailable'), 'warning');
+      } finally {
+        siteFullscreenPending = false;
+        updateSiteFullscreenButtons();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', updateSiteFullscreenButtons);
+
+    function handleReadingEscape() {
+      if (!closeReadingTool({ restoreFocus: true })) closeReadingScreen();
     }
 
     function launchReadingScreenFromForm() {
@@ -5809,7 +5872,8 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       updateReadingStatsUI();
       applyReadingTypography();
       updateReadingButtons();
-      activateOverlay(document.getElementById('reading-screen'));
+      const screen = document.getElementById('reading-screen');
+      activateOverlay(screen, () => screen.querySelector('[data-i18n="rsExit"]'));
       resetReadingBounds();
       document.getElementById('rs-text-scroll').scrollTo(0, 0);
     }
@@ -5823,7 +5887,6 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       releaseReadingAlarm();
       rsSession = null;
       closeReadingTool();
-      leaveReadingFullscreen().catch(() => {});
       document.getElementById('rs-text-container').replaceChildren();
       deactivateOverlay(document.getElementById('reading-screen'));
     }
@@ -6120,21 +6183,6 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
     /* ==========================================================================
        17. ПЕЧАТЬ / PDF ОТЧЁТЫ
        ========================================================================== */
-    function getPrintAuthorFooterHTML() {
-      return `
-        <div style="margin-top: 28px; padding-top: 12px; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 12px; color: #475569; display: flex; align-items: center; justify-content: center; gap: 6px;">
-          <span>${t('topAuthorLabel')}</span>
-          <span style="font-family: 'Marck Script', 'Caveat', cursive; font-size: 20px; color: #1E6B52;">Альжанова Асем Ниязбековна</span>
-          <svg width="24" height="18" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;">
-            <rect x="3" y="18" width="20" height="4.8" rx="1.4" fill="#1E6B52" fill-opacity="0.2" />
-            <path d="M18 16.2C15.2 14.6 11.5 14.3 7.8 15V6.3C11.5 5.6 15.2 6 18 7.6C20.8 6 24.5 5.6 28.2 6.3V15C24.5 14.3 20.8 14.6 18 16.2Z" stroke="#1E6B52" stroke-width="1.8" stroke-linejoin="round" />
-            <path d="M18 7.6V16.2" stroke="#1E6B52" stroke-width="1.5" stroke-linecap="round" />
-            <path d="M22.8 6V11L24.2 9.9L25.6 11V6.1" fill="#D97706" />
-          </svg>
-        </div>
-      `;
-    }
-
     function printCurrentResult() {
       if (!rsSession || !rsSession.computedResult) return;
       const r = rsSession.computedResult;
@@ -6158,7 +6206,6 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
           <p><b>${t('printLastWord')}</b> №${r.lastWordIndex} «${escapeHTML(r.lastWord)}»</p>
           <p><b>${t('printErrors')}</b> ${r.errorsEvaluated ? r.errorsCount : t('printErrorsNone')}</p>
           ${state.teacher.fullName ? `<p style="margin-top: 24px; font-size: 13px; color: #444;">${t('printTeacher')} ${escapeHTML(state.teacher.fullName)} ${state.teacher.school ? '(' + escapeHTML(state.teacher.school) + ')' : ''}</p>` : ''}
-          ${getPrintAuthorFooterHTML()}
         </div>
       `;
       window.print();
@@ -6203,7 +6250,6 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
             </tbody>
           </table>
           ${state.teacher.fullName ? `<p style="margin-top: 24px;">${t('printTeacher')} ${escapeHTML(state.teacher.fullName)}</p>` : ''}
-          ${getPrintAuthorFooterHTML()}
         </div>
       `;
       window.print();
@@ -6250,7 +6296,6 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
               `).join('')}
             </tbody>
           </table>
-          ${getPrintAuthorFooterHTML()}
         </div>
       `;
       window.print();
@@ -6299,7 +6344,23 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       }, 'backupReplace');
     }
 
+    function watchSiteTopBarHeight() {
+      const bar = document.getElementById('author-top-bar');
+      const measure = () => {
+        const height = bar.getBoundingClientRect().height;
+        document.documentElement.style.setProperty('--site-top-bar-height', height + 'px');
+      };
+      measure();
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(measure).observe(bar);
+      } else {
+        window.addEventListener('resize', measure, { passive: true });
+        document.addEventListener('fullscreenchange', measure);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      watchSiteTopBarHeight();
       initReadingTools();
       applyDesign();
       applyTranslations();
