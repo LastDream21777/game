@@ -2,6 +2,7 @@
 <html lang="ru" data-theme="classic">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231E6B52%22%2F%3E%0A%3Cpath%20d%3D%22M16%2010c-3-2.2-6.2-2.7-10-1.7V22c3.8-1%207-.5%2010%201.7%203-2.2%206.2-2.7%2010-1.7V8.3c-3.8-1-7-.5-10%201.7Z%22%20fill%3D%22%23FFF7D6%22%20stroke%3D%22%23FDE68A%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M16%2010.4v12.1%22%20stroke%3D%22%231E6B52%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M22%209v6l-1.5-1-1.5%201V9.5%22%20fill%3D%22%23D97706%22%2F%3E%0A%3C%2Fsvg%3E" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Google Fonts с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,10 +125,18 @@ body.has-custom-bg::before {
   font-family: var(--font-serif);
 }
 
+#sidebar-brand-author,
+#dashboard-brand-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.05em 0.22em;
+}
+
 .brand-author-signature {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.25em;
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -141,6 +150,7 @@ body.has-custom-bg::before {
 
 .site-top-actions {
   row-gap: 0.375rem;
+  justify-content: flex-end;
 }
 
 #site-fullscreen {
@@ -280,10 +290,53 @@ body.has-custom-bg::before {
   background-color: var(--bg-sidebar);
   color: var(--text-sidebar);
   width: min(280px, 100%);
+  height: 100vh;
   height: 100dvh;
+  overflow: hidden;
   flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+#sidebar-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+#sidebar-backup {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 1024px) {
+  #author-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+  }
+
+  #app-shell {
+    min-height: calc(100vh - var(--site-top-bar-height, 39px));
+    min-height: calc(100dvh - var(--site-top-bar-height, 39px));
+  }
+
+  #sidebar {
+    top: var(--site-top-bar-height, 39px);
+    height: calc(100vh - var(--site-top-bar-height, 39px));
+    height: calc(100dvh - var(--site-top-bar-height, 39px));
+  }
+}
+
+@media (max-height: 360px) {
+  #sidebar {
+    padding-block: 0.625rem;
+  }
+
+  #sidebar-backup {
+    margin-block-start: 0.5rem;
+    padding-block-start: 0.5rem;
+  }
+}
+
 @media (max-width: 1023px) {
   .sidebar.-translate-x-full {
     visibility: hidden;
@@ -643,7 +696,7 @@ label:has(> input[type="file"]:focus-visible) {
 
 @media (min-width: 1100px) {
   #rs-footer-row {
-    grid-template-columns: minmax(18rem, 1fr) minmax(0, 2.65fr) minmax(0, 1.9fr);
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
   }
 
   #rs-footer-right {
@@ -671,6 +724,51 @@ label:has(> input[type="file"]:focus-visible) {
   min-height: 2.375rem;
 }
 
+#rs-footer-right > .rs-compact-icon {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #ddd9d2;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #292524;
+  cursor: pointer;
+}
+
+#rs-footer-right > .rs-compact-icon:hover,
+#rs-footer-right > .rs-compact-icon[aria-pressed="true"] {
+  background: #e7f3ee;
+  border-color: #76aa95;
+  color: #103a2d;
+}
+
+.rs-compact-icon .rs-contract-icon,
+.rs-compact-icon[aria-pressed="true"] .rs-expand-icon {
+  display: none;
+}
+
+.rs-compact-icon[aria-pressed="true"] .rs-contract-icon {
+  display: block;
+}
+
+#rs-footer-action > .rs-preview-result {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #a8c8b9;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #13523e;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+#rs-footer-action > .rs-preview-result:hover {
+  background: #edf7f2;
+}
+
 #rs-timer-display {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -696,7 +794,6 @@ label:has(> input[type="file"]:focus-visible) {
 }
 
 @media (max-width: 639px) {
-  #rs-footer-right > button,
   #rs-footer-action > button {
     min-height: 2.25rem;
     padding: 0.4rem 0.65rem;
@@ -846,7 +943,7 @@ label:has(> input[type="file"]:focus-visible) {
 
   <!-- Верхняя плашка -->
   <div id="author-top-bar" class="author-top-bar px-3 sm:px-6 py-1.5 shadow-sm no-print">
-    <div class="site-top-actions max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 text-center">
+    <div class="site-top-actions flex flex-wrap items-center gap-x-2.5 text-center">
       <div class="inline-flex items-center gap-1 bg-white/15 rounded-lg p-0.5" role="group" aria-label="Language">
         <button type="button" onclick="setLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold transition cursor-pointer">РУС</button>
         <button type="button" onclick="setLanguage('kk')" data-lang-btn="kk" class="lang-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold transition cursor-pointer">ҚАЗ</button>
@@ -862,8 +959,8 @@ label:has(> input[type="file"]:focus-visible) {
     <div id="sidebar-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
 
     <!-- БОКОВАЯ ПАНЕЛЬ НАВИГАЦИИ -->
-    <aside id="sidebar" class="sidebar fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col justify-between p-4 overflow-y-auto -translate-x-full lg:translate-x-0">
-      <div>
+    <aside id="sidebar" class="sidebar fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col p-4 -translate-x-full lg:translate-x-0">
+      <div id="sidebar-main">
         <!-- Логотип и название -->
         <div class="flex items-center justify-between gap-2 pb-4 mb-3 border-b border-white/15">
           <div class="flex items-center gap-3 min-w-0">
@@ -940,7 +1037,7 @@ label:has(> input[type="file"]:focus-visible) {
       </div>
 
       <!-- Блок резервной копии -->
-      <div class="pt-4 mt-4 border-t border-white/15">
+      <div id="sidebar-backup" class="pt-4 mt-4 border-t border-white/15">
         <div class="text-[11px] uppercase tracking-wider font-bold opacity-65 mb-2 px-1" data-i18n="backupTitle">Резервная копия</div>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="exportBackupJSON()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
@@ -1102,14 +1199,14 @@ label:has(> input[type="file"]:focus-visible) {
             <button id="rs-btn-start" type="button" onclick="startReadingTimer()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsStart">▶ Начать чтение</button>
             <button id="rs-btn-pause" type="button" onclick="pauseReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsPause">⏸ Пауза</button>
             <button id="rs-btn-finish" type="button" onclick="finishReadingTimer()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow cursor-pointer" data-i18n="rsFinish">⏹ Завершить</button>
-            <button type="button" onclick="openResultSummaryModal()" class="btn-primary text-sm shadow-md">
-              <span data-i18n="rsShowResult">✨ Показать итог</span>
+            <button type="button" onclick="openResultSummaryModal()" class="rs-preview-result text-sm">
+              <span data-i18n="rsShowResult">Показать итог</span>
             </button>
           </div>
         </div>
         <div id="rs-footer-right" class="text-xs sm:text-sm">
-          <button id="rs-reset-bounds" type="button" onclick="resetReadingBounds()" class="btn-secondary text-sm" data-i18n="rsResetArea">Вернуть расположение поля текста</button>
-          <button id="rs-fullscreen" type="button" onclick="toggleSiteFullscreen()" class="btn-secondary text-sm" aria-pressed="false" data-i18n="rsFullscreen">⛶ На весь экран</button>
+          <button id="rs-reset-bounds" type="button" onclick="resetReadingBounds()" class="rs-compact-icon" title="Вернуть расположение поля текста" aria-label="Вернуть расположение поля текста" data-i18n-title="rsResetArea" data-i18n-label="rsResetArea"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 1.8 7.6M4 5v5h5"/></svg></button>
+          <button id="rs-fullscreen" type="button" onclick="toggleSiteFullscreen()" class="rs-compact-icon" aria-pressed="false" title="На весь экран" aria-label="На весь экран"><svg class="rs-expand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="rs-contract-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5"/></svg></button>
           <!-- Необязательный учёт ошибок (ВЫКЛ по умолчанию) -->
           <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-stone-200">
             <label class="flex items-center gap-1.5 cursor-pointer font-bold text-stone-700">
@@ -1320,7 +1417,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatTotal: 'Всего в тексте',
         rsStatDone: 'Выполнено',
         rsStatLastWord: 'Последнее слово',
-        rsShowResult: '✨ Показать итог',
+        rsShowResult: 'Показать итог',
         rsSelectWordWarn: 'Нажмите на последнее прочитанное учеником слово в тексте',
         rsTextMeta: 'Текст: «{title}» ({count} слов) • {quarter} четверть',
 
@@ -1798,7 +1895,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatTotal: 'Барлық сөз',
         rsStatDone: 'Орындалды',
         rsStatLastWord: 'Соңғы сөз',
-        rsShowResult: '✨ Нәтижені көрсету',
+        rsShowResult: 'Нәтижені көрсету',
         rsSelectWordWarn: 'Мәтіннен оқушы оқыған соңғы сөзді басыңыз',
         rsTextMeta: 'Мәтін: «{title}» ({count} сөз) • {quarter}-тоқсан',
 
@@ -2276,7 +2373,7 @@ label:has(> input[type="file"]:focus-visible) {
         rsStatTotal: 'Total words',
         rsStatDone: 'Completed',
         rsStatLastWord: 'Last word',
-        rsShowResult: '✨ Show Result',
+        rsShowResult: 'Show Result',
         rsSelectWordWarn: 'Tap the last word read by the student in the text',
         rsTextMeta: 'Text: «{title}» ({count} words) • Quarter {quarter}',
 
@@ -5662,10 +5759,14 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       const key = active ? 'rsFullscreenExit' : 'rsFullscreen';
       const label = t(key);
       for (const button of document.querySelectorAll('#site-fullscreen, #rs-fullscreen')) {
-        button.dataset.i18n = key;
-        button.textContent = label;
-        button.title = label;
-        button.setAttribute('aria-label', label);
+        const isIcon = button.id === 'rs-fullscreen';
+        if (!isIcon) {
+          button.dataset.i18n = key;
+          button.textContent = label;
+        }
+        const accessibleLabel = isIcon ? label.replace(/^⛶\s*/, '') : label;
+        button.title = accessibleLabel;
+        button.setAttribute('aria-label', accessibleLabel);
         button.setAttribute('aria-pressed', String(active));
       }
     }
@@ -6243,7 +6344,23 @@ Soon, a red squirrel appeared on the narrow path. It leaped nimbly from branch t
       }, 'backupReplace');
     }
 
+    function watchSiteTopBarHeight() {
+      const bar = document.getElementById('author-top-bar');
+      const measure = () => {
+        const height = bar.getBoundingClientRect().height;
+        document.documentElement.style.setProperty('--site-top-bar-height', height + 'px');
+      };
+      measure();
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(measure).observe(bar);
+      } else {
+        window.addEventListener('resize', measure, { passive: true });
+        document.addEventListener('fullscreenchange', measure);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      watchSiteTopBarHeight();
       initReadingTools();
       applyDesign();
       applyTranslations();
